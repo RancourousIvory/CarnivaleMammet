@@ -53,6 +53,10 @@ Reads happen on events: login, zone change, job change, unlocks, a duty ending, 
 
 To edit: change the JSON, run the harness (it checks every spell name against the game and that each need can be filled), rebuild.
 
+## Language support
+
+English game clients only, for now. Want another language? [Open an issue](https://github.com/RancourousIvory/CarnivaleMammet/issues/new) and say which one you play in.
+
 ## Install
 
 Carnivale Mammet isn't in the official Dalamud plugin list. Add its custom repository instead:
