@@ -1,0 +1,440 @@
+{
+  "_about": "Stage playbooks for Carnivale Mammet. Paraphrased from the Console Games Wiki stage pages (read 2026-11-30). core = spells the guide's plan depends on; recommended = spells it suggests; needs = kinds of spell the plan needs (element, Physical, Magic, a status like Interrupt, or Heal) that the solver fills from your spellbook; roles = role/general actions. Spell names must match the game (checked by tests/CarnivaleHarness).",
+  "stages": [
+    {
+      "stage": 1,
+      "core": ["the Ram's Voice", "Ultravibration"],
+      "recommended": [],
+      "needs": [],
+      "acts": [
+        { "act": 1, "steps": ["Get in range of all three enemies.", "Cast the Ram's Voice to freeze them, then Ultravibration to kill them all."] }
+      ],
+      "dangers": [],
+      "alternatives": ["Any damage works too: the slimes and the dullahan are weak enemies."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/All%27s_Well_That_Starts_Well"]
+    },
+    {
+      "stage": 2,
+      "core": [],
+      "recommended": [],
+      "needs": ["Wind", "Ice", "Earth", "Fire", "Lightning", "Water"],
+      "acts": [
+        { "act": 1, "steps": ["Hit each enemy with its weakness: Pudding with wind, Marshmallow with ice, Bavarois with earth."] },
+        { "act": 2, "steps": ["Gelato with fire, Flan with lightning, Licorice with water."] }
+      ],
+      "dangers": ["Physical spells barely hurt them, including Mountain Buster (act 1) and Fire Angon (act 2) even though they carry an element."],
+      "alternatives": ["Every enemy here is vulnerable to all status effects."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Much_Ado_About_Pudding"]
+    },
+    {
+      "stage": 3,
+      "core": ["Water Cannon", "Flying Sardine"],
+      "recommended": [],
+      "needs": ["Water", "Interrupt", "Heal"],
+      "acts": [
+        { "act": 1, "foes": "Zipacna (weak to water, resists earth)", "steps": ["Attack with Water Cannon.", "Heal through the auto-attacks, which can't be avoided.", "Dodge Boulder Clap (frontal cone).", "Interrupt Earthen Heart and Obliterate with Flying Sardine."] }
+      ],
+      "dangers": ["Obliterate hits for about 1,000 if not interrupted.", "Earthen Heart leaves a burning circle (Burns)."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Waiting_for_Golem"]
+    },
+    {
+      "stage": 4,
+      "core": ["the Ram's Voice", "Ultravibration"],
+      "recommended": [],
+      "needs": ["Earth"],
+      "acts": [
+        { "act": 1, "steps": ["Kill the bats (weak to lightning) and wolves (weak to fire); any status effect also works on them."] },
+        { "act": 2, "foes": "Kreios", "steps": ["Interrupt Magitek Field; avoid or interrupt Magitek Ray; dodge Grand Strike.", "Below half HP he summons six Arena Beetles (weak to earth, poison you).", "Cast the Ram's Voice to freeze everything, kill the beetles, then Ultravibration to kill Kreios."] }
+      ],
+      "dangers": ["Arena Beetles apply Poison."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Gentlemen_Prefer_Swords"]
+    },
+    {
+      "stage": 5,
+      "core": ["1000 Needles"],
+      "recommended": ["Doom"],
+      "needs": [],
+      "acts": [
+        { "act": 1, "foes": "Brotherly Gil Turtles (high defence, reduced damage taken)", "steps": ["Try Doom for an instant kill.", "Otherwise use 1000 Needles: its fixed damage isn't reduced."] }
+      ],
+      "dangers": ["Normal damage barely scratches the turtles."],
+      "alternatives": ["The turtles are also vulnerable to Petrify; the wiki names no spell for it."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/The_Threepenny_Turtles"]
+    },
+    {
+      "stage": 6,
+      "core": [],
+      "recommended": [],
+      "needs": ["Lightning"],
+      "acts": [
+        { "act": 1, "steps": ["Stand in the Mandragora's Teary Twirl to get Blinded.", "While Blinded you can't be caught by gaze attacks, so cast freely without turning away."] },
+        { "act": 2, "steps": ["Use lightning on the Arena Eye."] }
+      ],
+      "dangers": ["Gaze attacks from the catoblepas and eyes: turn away, or stay Blinded."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Eye_Society"]
+    },
+    {
+      "stage": 7,
+      "core": ["Sticky Tongue", "Water Cannon"],
+      "recommended": ["Drill Cannons", "Snort", "Feather Rain", "Sonic Boom"],
+      "needs": [],
+      "acts": [
+        { "act": 1, "steps": ["From a safe distance, shoot the Lava Slime (Water Cannon or Drill Cannons) so its explosion kills the Ice Sprites."] },
+        { "act": 2, "steps": ["Pull slimes next to the sprites with Sticky Tongue, then set them off from range."] },
+        { "act": 3, "steps": ["Pull three slimes to the first tower and detonate them from range.", "Be behind a wall when the tower takes its third hit.", "Repeat for the second tower."] }
+      ],
+      "dangers": ["Slime explosions go through walls: keep your distance.", "Towers cast Low Voltage (about 2k) when approached unless you hide behind a wall.", "A dying tower casts Object 130 (about 30k): hide behind a wall."],
+      "alternatives": ["Snort knocks several slimes at once without setting them off; Feather Rain detonates instantly.", "For Too Fast, Too Furious: in act 3 move three slimes between both towers to hit both at once."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/A_Chorus_Slime"]
+    },
+    {
+      "stage": 8,
+      "core": ["Flying Sardine", "Level 5 Petrify", "Ultravibration", "Water Cannon"],
+      "recommended": [],
+      "needs": ["Interrupt"],
+      "acts": [
+        { "act": 1, "steps": ["Kill an Arena Cherry Bomb to set off a chain reaction that clears the rest."] },
+        { "act": 2, "foes": "Arena Progenitrix", "steps": ["Stagger the Cherry Bomb kills: Snoll freezes give the boss Ice Resistance Up.", "Interrupt Burst with Flying Sardine.", "Petrify her yourself with Level 5 Petrify, then Ultravibration.", "Pop Cherry Bombs from range with Water Cannon."] }
+      ],
+      "dangers": ["Snolls explode without warning if you get close.", "Ultravibration only kills her if you applied the Petrify / Deep Freeze; a Snoll's freeze doesn't count."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Bomb-edy_of_Errors"]
+    },
+    {
+      "stage": 9,
+      "core": ["Flame Thrower"],
+      "recommended": ["Aetheric Mimicry"],
+      "needs": ["Fire", "Ice", "Wind", "Earth", "Lightning", "Water", "Interrupt"],
+      "acts": [
+        { "act": 1, "foes": "Guimauve (resists all physical)", "steps": ["Focus Guimauve.", "Cycle elemental cleaves to match each summoned flan's weakness.", "Interrupt Golden Tongue (magic damage buff).", "Move out of Dark's lingering floor damage."] }
+      ],
+      "dangers": ["Physical spells do almost nothing to the slimes (Fire Angon, Mountain Buster)."],
+      "alternatives": ["The wiki finds it easier with Aetheric Mimicry as a healer than as DPS."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/To_Kill_a_Mockingslime"]
+    },
+    {
+      "stage": 10,
+      "core": ["Flying Sardine"],
+      "recommended": [],
+      "needs": ["Interrupt"],
+      "acts": [
+        { "act": 1, "foes": "Crom Dubh (resists slashing)", "steps": ["His pattern is Iron Justice (cone), Cloudcover (circles), Iron Justice, King's Will.", "After three King's Will stacks he casts Black Nebula: interrupt it with Flying Sardine."] }
+      ],
+      "dangers": ["Black Nebula kills you if not interrupted, and he retries it."],
+      "alternatives": ["Bursting him down hard may stop King's Will being cast at all (anecdotal on the wiki)."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/A_Little_Knight_Music"]
+    },
+    {
+      "stage": 11,
+      "core": ["Hydro Pull"],
+      "recommended": ["Sticky Tongue", "Phantom Flurry"],
+      "needs": ["Wind"],
+      "acts": [
+        { "act": 1, "steps": ["Hit one bomb from the side so it's knocked into the other, then kill both together.", "Or just spam Hydro Pull: its pull beats the knockback."] },
+        { "act": 2, "steps": ["From the centre, pull all four bombs to you with Hydro Pull or Sticky Tongue.", "Push them into a wall with AoEs or keep spamming Hydro Pull.", "Phantom Flurry damages the bunch without knocking them apart."] }
+      ],
+      "dangers": ["The bombs must die together; any hit knocks them back and separates them.", "Once aggroed they cast Fulmination (any attack interrupts it)."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Some_Like_It_Excruciatingly_Hot"]
+    },
+    {
+      "stage": 12,
+      "core": ["Ice Spikes"],
+      "recommended": ["Schiltron", "Faze"],
+      "needs": ["Water", "Stun"],
+      "acts": [
+        { "act": 1, "steps": ["Put up Ice Spikes (or Schiltron).", "Kill one Roselet; the other three kill themselves on your spikes."] },
+        { "act": 2, "foes": "Hydnora (weak to water, resists earth)", "steps": ["Keep Ice Spikes or Schiltron up so the spawned Roselets kill themselves.", "Stun Hydnora (Faze) before Inflammable Fumes goes off."] }
+      ],
+      "dangers": ["Inflammable Fumes can take half your HP."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/The_Plant-om_of_the_Opera"]
+    },
+    {
+      "stage": 13,
+      "core": ["Missile"],
+      "recommended": ["Ultravibration"],
+      "needs": [],
+      "acts": [
+        { "act": 1, "steps": ["Missile each enemy to cut its HP.", "Stay out of the Haagenti's front cone.", "The Vodoriga starts Petrified: stand between the two and Ultravibration kills it outright."] },
+        { "act": 2, "foes": "Carmilla", "steps": ["Kill the add before Carmilla absorbs it (a body on the floor means you killed it).", "Turn away from Dark Sabbath."] }
+      ],
+      "dangers": ["If Carmilla absorbs the add she casts Dark Rain and you wipe."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Beauty_and_a_Beast"]
+    },
+    {
+      "stage": 14,
+      "core": [],
+      "recommended": ["Loom"],
+      "needs": [],
+      "acts": [
+        { "act": 1, "foes": "Arena Jams (resist blunt)", "steps": ["Kill them, but don't stand in line with one when The Last Song finishes (it explodes on death)."] },
+        { "act": 2, "steps": ["Keep a wall between you and the jam when The Last Song finishes.", "Engaged jams retaliate with Heavy: Loom out."] }
+      ],
+      "dangers": ["The Last Song explosion (act 2 also Silences)."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Blobs_in_the_Woods"]
+    },
+    {
+      "stage": 15,
+      "core": ["Flying Sardine", "the Ram's Voice", "Ultravibration"],
+      "recommended": ["Acorn Bomb"],
+      "needs": ["Interrupt", "Sleep"],
+      "roles": ["Sleep"],
+      "acts": [
+        { "act": 1, "foes": "Bestial Node", "steps": ["Interrupt High Voltage with Flying Sardine.", "Put the Arena Shabti to sleep (Acorn Bomb or Sleep) until its Damage Up wears off, then kill it with the Ram's Voice + Ultravibration.", "Stay close for Superstorm; get behind the boss for Piercing Laser / Ballast; get away for Repelling Cannons.", "AoE the two Arena Serpents down in the middle."] }
+      ],
+      "dangers": ["The Arena Shabti one-shots you; left alive it starts Death's Door.", "High Voltage: heavy damage and Paralysis if not interrupted.", "Serpents give the boss Vulnerability Up that also hits you if you stand close."],
+      "alternatives": ["To learn High Voltage, let it go off only when the boss is nearly dead."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/The_Me_Nobody_Nodes"]
+    },
+    {
+      "stage": 16,
+      "core": ["Self-destruct", "Toad Oil", "Bristle", "Moon Flute", "Diamondback", "Final Sting"],
+      "recommended": ["Acorn Bomb", "Whistle", "Off-guard", "Loom"],
+      "needs": [],
+      "roles": ["Swiftcast", "Sleep"],
+      "acts": [
+        { "act": 1, "foes": "two Arena Cyclops (kill on contact)", "steps": ["Buff with Toad Oil, Bristle and Moon Flute, then Self-destruct to kill both (Swiftcast makes it safer).", "Or kite them one at a time; they are very slow."] },
+        { "act": 2, "foes": "Tikbalang", "steps": ["Sleep the summoned Cyclops (Acorn Bomb) or burst it down at once.", "Look away from Cry of Rage.", "Kite him near the edge so 1,111-tonze Swing has a safe spot, or Diamondback it.", "At about 75% HP: Off-guard, Moon Flute, Whistle (or Bristle), Final Sting."] }
+      ],
+      "dangers": ["Cyclops kill on contact.", "1,111-tonze Swing pulls you in, then an arena-wide one-shot."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Sunset_Bull-evard"]
+    },
+    {
+      "stage": 17,
+      "core": ["Sonic Boom", "Abyssal Transfixion"],
+      "recommended": ["White Wind", "the Ram's Voice", "Ultravibration"],
+      "needs": ["Physical", "Magic"],
+      "acts": [
+        { "act": 1, "foes": "Right Claw, Left Claw", "steps": ["Magic on the Right Claw, physical on the Left Claw.", "Use single-target spells so only the hand you target is hit; if you AoE, White Wind between casts."] },
+        { "act": 2, "foes": "Kreios + claws at 50%", "steps": ["If you can, the Ram's Voice then Ultravibration on Kreios to skip the claws.", "Otherwise wear him down while keeping magic on the right claw and physical on the left.", "Sidestep Grand Strike (sets of three, fast)."] }
+      ],
+      "dangers": ["Hitting a claw with the wrong damage type reflects about half your max HP."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/The_Sword_of_Music"]
+    },
+    {
+      "stage": 18,
+      "core": [],
+      "recommended": ["Ultravibration"],
+      "needs": [],
+      "acts": [
+        { "act": 1, "foes": "Arena Manticore, Firesand Kegs", "steps": ["Use the kegs: blowing them up next to the manticore deals 2,500 each.", "Kite it around so its claw swipe, dash and flame breath also hit the kegs.", "Ultravibration can finish it."] },
+        { "act": 2, "foes": "two Arena Manticores, kegs", "steps": ["Let the manticores hit each other and the kegs.", "Dodge keg blasts and swings; Ultravibration can finish them."] }
+      ],
+      "dangers": ["Tells: arm wind-up = claw swipe, shoulder pointed at you = dash, arms to mouth = flame breath."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Midsummer_Night%27s_Explosion"]
+    },
+    {
+      "stage": 19,
+      "core": ["Ink Jet", "Exuviation", "Off-guard", "Whistle", "Moon Flute", "Final Sting"],
+      "recommended": ["Breath of Magic", "Nightbloom"],
+      "needs": ["Physical"],
+      "acts": [
+        { "act": 1, "foes": "Reflective Rebekkah (reflects magic)", "steps": ["In the first seconds, before the reflect is up, apply Breath of Magic or Nightbloom.", "Then use physical attacks only."] },
+        { "act": 2, "steps": ["Physical attacks only.", "When the Hot Hips spawn, Ink Jet Rebekkah so the Blind reflects onto you: Blind makes you immune to their Gaze.", "After their attack, clear the Blind with Exuviation.", "At about 75% HP or when she casts Schizocarps: Off-guard, Whistle, Moon Flute, Final Sting."] }
+      ],
+      "dangers": ["Magic is reflected.", "Hot Hips' Gaze stuns you, then Bad Breath follows."],
+      "alternatives": ["Without Ink Jet: stand just outside the electrified edge between two Hot Hips, facing out (tight)."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/On_a_Clear_Day_You_Can_Smell_Forever"]
+    },
+    {
+      "stage": 20,
+      "core": ["Diamondback", "Off-guard", "Final Sting"],
+      "recommended": ["Mighty Guard", "Whistle", "Tingle", "Moon Flute", "Flying Sardine"],
+      "needs": ["Interrupt"],
+      "roles": ["Surecast"],
+      "acts": [
+        { "act": 1, "foes": "Typhon", "steps": ["Tank Snort + three Fireballs with Diamondback, or Mighty Guard + Surecast during Snort and heal through the Fireballs."] },
+        { "act": 2, "foes": "Ultros (weak to fire)", "steps": ["Interrupt Imp Song or you're an imp for 10 s."] },
+        { "act": 3, "foes": "Typhon and Ultros", "steps": ["Only Typhon has to die: burn him.", "Whistle, Tingle, Moon Flute, Off-guard, then Final Sting should one-shot him."] }
+      ],
+      "dangers": ["Snort + Fireballs is heavy damage.", "Imp Song."],
+      "alternatives": ["Octopath Traveler achievement: clear act 3 without destroying Ultros's tentacles (killing Typhon first counts)."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Miss_Typhon"]
+    },
+    {
+      "stage": 21,
+      "core": ["Bristle", "Peculiar Light", "Moon Flute", "Self-destruct"],
+      "recommended": [],
+      "needs": ["Fire", "Interrupt"],
+      "acts": [
+        { "act": 1, "foes": "Arena Imps (weak to fire, resist ice)", "steps": ["Spam fire spells."] },
+        { "act": 2, "foes": "Apademak", "steps": ["Move away from The Ram's Voice; stay close for The Dragon's Voice.", "Interrupt The Ram's Keeper (its lingering AoE freezes you).", "At 50% HP: Bristle, Peculiar Light, Moon Flute, Self-destruct."] }
+      ],
+      "dangers": ["The Ram's Keeper freeze."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Chimera_on_a_Hot_Tin_Roof"]
+    },
+    {
+      "stage": 22,
+      "core": ["Sticky Tongue"],
+      "recommended": ["1000 Needles", "Bristle", "Off-guard", "Moon Flute", "Whistle", "Final Sting"],
+      "needs": [],
+      "acts": [
+        { "act": 1, "foes": "sleeping Arena Grenades (~760 HP)", "steps": ["One-shot each bomb: Bristle + any 200+ potency spell, or 1000 Needles."] },
+        { "act": 2, "foes": "The Forefather", "steps": ["Kill each grey grenade in one hit before he casts Ignition (with 1000 Needles, don't hit the boss).", "On the second Bombshell Drop, Sticky Tongue the blue gas grenade over to him: its Flashtoom stuns him out of Burst.", "Don't AoE once the blue grenade is in place; hits reset its cast.", "With enough damage, get him under 50% before Burst and finish with Off-guard, Moon Flute, Whistle, Final Sting."] }
+      ],
+      "dangers": ["Burst wipes you unless the blue grenade stuns him."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Here_Comes_the_Boom"]
+    },
+    {
+      "stage": 23,
+      "core": ["Diamondback", "Whistle", "Moon Flute", "Off-guard", "Final Sting"],
+      "recommended": [],
+      "needs": [],
+      "acts": [
+        { "act": 1, "foes": "Kronprinz Behemoth", "steps": ["Stay near the edge so Charybdis tornadoes form away from you.", "Dodge Trounce (cone) and Comet.", "At 50% he casts Ecliptic Meteor: Diamondback.", "At about 40%: Whistle, Moon Flute, Off-guard, Final Sting."] }
+      ],
+      "dangers": ["Charybdis tornadoes pull you in for massive damage.", "Ecliptic Meteor."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Behemoths_and_Broomsticks"]
+    },
+    {
+      "stage": 24,
+      "core": ["Exuviation", "Whistle", "Moon Flute", "Off-guard", "Final Sting"],
+      "recommended": ["Diamondback", "Flying Sardine"],
+      "needs": ["Physical", "Magic", "Interrupt"],
+      "acts": [
+        { "act": 1, "foes": "Arena Viking (resists physical), Arena Magus (resists magic)", "steps": ["Magic on the Viking, physical on the Magus.", "Kill Magus adds with ranged physicals before they self-destruct."] },
+        { "act": 2, "foes": "Arena Scribe", "steps": ["Interrupt Silence (or be silenced 10 s).", "After Condensed Libra, clear Physical Vulnerability Up with Exuviation, or Diamondback through Triple Hit.", "Two weaker waves of Vikings and Magi follow; same rules."] },
+        { "act": 3, "foes": "Epilogi", "steps": ["Attacks have no telegraphs: stay behind him and dodge what you can.", "At about 70% HP: Whistle, Moon Flute, Off-guard, Final Sting."] }
+      ],
+      "dangers": ["Triple Hit kills you if Physical Vulnerability Up is still on.", "Magic Hammer drains a lot of MP."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Amazing_Technicolor_Pit_Fiends"]
+    },
+    {
+      "stage": 25,
+      "core": ["Loom"],
+      "recommended": ["Diamondback", "Whistle", "Moon Flute", "Off-guard", "Final Sting", "Toad Oil", "Bristle", "Self-destruct"],
+      "needs": ["Physical", "Magic"],
+      "acts": [
+        { "act": 1, "foes": "Azulmagia (Ice Spikes: reflects physical)", "steps": ["Only your very first action may be physical; then magic only.", "Step out of the Ram's Voice (circle), then the Dragon's Voice (donut) right after.", "Back out of Plaincracker's circle, then move through its donuts."] },
+        { "act": 2, "steps": ["Repelling Spray reflects magic (even Off-guard): use physical.", "Kill Blazing Angon's Burn adds with physicals."] },
+        { "act": 3, "steps": ["Move to the edge when Web is cast, then Loom out; Meteor follows right away (Loom or Diamondback).", "Watch the electric edge.", "Optional: at about 60% finish with Final Sting or Self-destruct combo, whichever damage type he isn't reflecting."] }
+      ],
+      "dangers": ["Meteor one-shots.", "Web: severe Heavy.", "Charybdis tornadoes."],
+      "alternatives": ["Flying Frenzy or J Kick can also escape Meteor (less reliable)."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Dirty_Rotten_Azulmagia"]
+    },
+    {
+      "stage": 26,
+      "core": ["Exuviation", "Eerie Soundwave", "Flying Sardine"],
+      "recommended": ["Plaincracker", "Mountain Buster", "Surpanakha", "Toad Oil", "Aetheric Mimicry"],
+      "needs": ["Earth", "Interrupt"],
+      "roles": ["Surecast"],
+      "acts": [
+        { "act": 1, "foes": "Arena Mirrorknight", "steps": ["Eerie Soundwave off Alternate Plumage's mitigation buff.", "Interrupt Caber Toss with Flying Sardine."] },
+        { "act": 2, "foes": "Papa Humbaba (weak to earth, resists lightning)", "steps": ["Earth damage (Plaincracker, Mountain Buster, Surpanakha).", "Exuviation every Electrocution.", "Eerie Soundwave off Raw Instinct.", "Stay out from under thunderheads.", "Position for Dad Jokes so you aren't knocked into electricity, or Surecast it.", "Heal through Void Thunder III."] }
+      ],
+      "dangers": ["Thunderhead Lightning Bolt: about half your HP plus Electrocution.", "Dad Jokes knockback into electricity."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Papa_Mia"]
+    },
+    {
+      "stage": 27,
+      "core": ["Water Cannon"],
+      "recommended": ["Protean Wave", "Hydro Pull", "Snort"],
+      "needs": ["Water"],
+      "acts": [
+        { "act": 1, "foes": "Typhon", "steps": ["Wave without a Magitek Explosive: knock bombs into Typhon (Protean Wave or Snort), or Hydro Pull them near him and get clear.", "Wave with a Magitek Explosive: keep bombs away from it, then destroy it with water spells quickly (it takes many hits).", "Then back to Typhon."] }
+      ],
+      "dangers": ["The Magitek Explosive wipes you if its timer ends, a bomb blows up on it, or a Fireball hits it.", "Standing in any bomb's blast."],
+      "alternatives": ["You can survive one Fireball."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Lock_up_Your_Snorters"]
+    },
+    {
+      "stage": 28,
+      "core": ["Flying Sardine", "the Ram's Voice"],
+      "recommended": ["Aetheric Mimicry", "Pom Cure", "Eruption", "Fire Angon", "Saintly Beam", "Bristle", "Breath of Magic", "Song of Torment", "White Wind"],
+      "needs": ["Fire", "Interrupt", "Heal"],
+      "acts": [
+        { "act": 1, "foes": "Durinn (resists fire) and four waves of undead adds", "steps": ["Mimic a healer and use Pom Cure (White Wind costs a lot of MP).", "Interrupt Cackle with Flying Sardine.", "Heal to full before Doom Impending finishes (it adds Incurable).", "March of the Draugar: fire and Saintly Beam on the adds, the Ram's Voice to freeze them.", "Stand in the Necrobane puddle for Mega Death; stay out of it for Helblar Shreik and Funeral Pyre.", "Brainstorm: note your forced direction and face so you walk into Bilrost Squall's safe spot."] }
+      ],
+      "dangers": ["Mega Death kills unless you're in the Necrobane puddle.", "Doom Impending with Incurable.", "The fourth add wave often comes before Doom Impending: kill it first."],
+      "alternatives": ["Bring a non-fire damage spell for Durinn himself."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Dangerous_When_Dead"]
+    },
+    {
+      "stage": 29,
+      "core": ["Flying Sardine", "Exuviation", "Diamondback"],
+      "recommended": ["Apokalypsis", "Sonic Boom", "Glower", "Electrogenesis", "Aetheric Mimicry", "Pom Cure", "Shock Strike"],
+      "needs": ["Wind", "Lightning", "Interrupt"],
+      "acts": [
+        { "act": 1, "foes": "Shikigami of the Pyre (weak to wind)", "steps": ["Interrupt Fluid Swing or get knocked into the electric edge.", "Pyretic: do nothing and don't turn for 2 s, then move out of the follow-up (precast Apokalypsis to channel through it).", "Walk off Sea of Flames markers; on Flare Star stay at the edge and bait lines near one tornado."] },
+        { "act": 2, "foes": "Shikigami of the Undertow (weak to lightning)", "steps": ["Sidestep Protean Wave.", "Exuviation Throttle before it hits 0.", "Ferrofluid: same symbol, go to the boss; opposite, go to the edge.", "Kill the Left Hand (steals MP), interrupt Fluid Swing, then kill the Right Hand before its big AoEs (Shock Strike).", "Diamondback for Big Splash; bait Cascade away from the vortexes."] }
+      ],
+      "dangers": ["Acting or moving during Pyretic.", "Throttle wipes if not cleansed.", "Right Hand's AoEs if left alive."],
+      "alternatives": [],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Red,_Fraught,_and_Blue"]
+    },
+    {
+      "stage": 30,
+      "core": ["Aetheric Mimicry", "Exuviation", "Drill Cannons"],
+      "recommended": ["Bomb Toss", "Sonic Boom", "Northerlies", "Bristle"],
+      "needs": ["Physical", "Fire", "Wind", "Ice"],
+      "roles": ["Surecast"],
+      "acts": [
+        { "act": 1, "foes": "Siegfried", "steps": ["Physical only while Magic Drain's Magitek Field reflects magic; it isn't recast this phase.", "Exuviation off Ankle Graze's Bind.", "Move out of Hyperdrive and its three chasers.", "Magitek Explosive: find the safe corner on the far side and ride Rubber Bullet's knockback there."] },
+        { "act": 2, "steps": ["Law of the Torch: stand in the gaps.", "Swiftsteel: Surecast or stay close.", "Sparksteel: stand near the centre so you can reach Shattersteel's crystal-free wedge."] },
+        { "act": 3, "steps": ["Each clone dies to its weakness: ice, wind or fire (Bomb Toss, Sonic Boom, Northerlies).", "Before each clone appears he runs to the middle and raises his sword: have Bristle ready for the first hit.", "You may need to stall the third clone until about 20%."] }
+      ],
+      "dangers": ["Magic reflected during Magitek Field.", "Shattersteel Deep Freeze stacks.", "Clones vanish if not killed in time."],
+      "alternatives": ["Total Mastery can be done in act 1 by using physicals until Magic Drain wears off."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/The_Catch_of_the_Siegfried"]
+    },
+    {
+      "stage": 31,
+      "core": ["Flying Sardine", "Diamondback", "Exuviation", "Eerie Soundwave"],
+      "recommended": ["Aetheric Mimicry", "Pom Cure", "White Wind", "Bad Breath", "Bristle", "Song of Torment", "Breath of Magic", "Mortal Flame", "Magic Hammer", "Cold Fog", "Apokalypsis", "Phantom Flurry", "Sonic Boom", "Toad Oil", "Whistle", "Mighty Guard", "Moon Flute", "Off-guard", "Final Sting"],
+      "needs": ["Interrupt", "Heal"],
+      "acts": [
+        { "act": 1, "foes": "Gogo", "steps": ["While he has Mimic, don't target him: buff, heal or use untargeted spells (a precast Apokalypsis or Phantom Flurry is fine).", "Mimicked Sap: one slow cast then two fast; keep moving (Sprint + Sonic Boom).", "Interrupt Mimicked Imp Song at once, then heal to full before Mimicked Doom Impending.", "Mimicked Bunshin: stay near the centre and circle the copy.", "Eerie Soundwave right after Mimicked Raw Instinct."] },
+        { "act": 2, "steps": ["Gogo Fire III (Pyretic): don't act; stand away first since Blizzard III follows.", "Heal between Flare and Holy; Diamondback at half of Flare's cast.", "Meteors 1-2: just outside the fire circles, far from the marker. Meteor 3: Diamondback as soon as the arena AoE shows, near the centre.", "After Charybdis, Exuviation off Icestorm's Heavy.", "Bait Thunder III into three tornado gaps, leaving the centre and one gap for Blizzard III.", "Optional: Final Sting combo at about 15%."] }
+      ],
+      "dangers": ["Targeting him during Mimic.", "Imp Song then Doom Impending.", "Pyretic.", "Third Meteor without Diamondback (or Mighty Guard at full HP)."],
+      "alternatives": ["Toad Oil, Whistle, Diamondback and Bristle don't trigger Mimic."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/Anything_Gogo%27s"]
+    },
+    {
+      "stage": 32,
+      "core": ["Flying Sardine", "the Ram's Voice", "Ultravibration", "Loom", "Diamondback", "Mighty Guard"],
+      "recommended": ["Aetheric Mimicry", "Pom Cure", "Exuviation", "Gobskin", "Song of Torment", "Moon Flute", "Goblin Punch", "Triple Trident", "Whistle", "Both Ends", "J Kick", "Mountain Buster", "Phantom Flurry", "Ruby Dynamics"],
+      "needs": ["Interrupt", "Wind", "Physical", "Heal"],
+      "roles": ["Lucid Dreaming"],
+      "acts": [
+        { "act": 1, "foes": "Goldor", "steps": ["Interrupt Goldor Blizzard III, or Deep Freeze + Fire III kills you.", "Move through Fire III's three follow-ups.", "Kill Slimy Summon fast with the Ram's Voice + Ultravibration.", "Quake: out of the circle, then the two donuts.", "Goldor Fire: kill one Ball of Fire with wind and use the knockback to reach safety.", "Loom out of Goldor Gravity; Exuviation off Electrocution (or Gobskin to avoid it)."] },
+        { "act": 2, "steps": ["Golem: get knocked toward the safe lane by Aero III.", "Marionette: dodge the quakes, find a spot where cones don't overlap, Diamondback.", "Cyclops: out of Swing range, then cleanse Electrocution while dodging.", "Goldor Rush: Mighty Guard + Diamondback, or dodge with Sprint / Moon Flute.", "Gold Fever makes him immune to magic: use physicals or break the crystal."] }
+      ],
+      "dangers": ["Uninterrupted Goldor Blizzard III.", "Rupture if the slime lives.", "Four overlapping Marionette beams; only Diamondback survives one.", "Goldor Rush."],
+      "alternatives": ["Gobskin prevents Thunder III's Electrocution."],
+      "sources": ["https://ffxiv.consolegameswiki.com/wiki/A_Golden_Opportunity_(duty)"]
+    }
+  ],
+  "faceSpells": {
+    "_about": "Spells that count as 'fired from the face' for Four-faced / Eight-faced (Console Games Wiki, The Masked Carnivale, Tips). The wiki doesn't say the list is complete.",
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Masked_Carnivale",
+    "spells": ["Flame Thrower", "Aqua Breath", "Glower", "Level 5 Petrify", "Flying Sardine", "Snort", "the Look", "Bad Breath", "Sticky Tongue", "Ink Jet", "Northerlies", "Electrogenesis", "Perpetual Ray", "Reflux", "Devour", "Blaze", "Mustard Bomb", "Breath of Magic", "Laser Eye", "Apokalypsis"]
+  },
+  "tips": {
+    "source": "https://ffxiv.consolegameswiki.com/wiki/The_Masked_Carnivale",
+    "lines": [
+      "Instant kill where conditions allow: the Ram's Voice, then Ultravibration.",
+      "Burst finisher: Off-guard, Whistle, Moon Flute, Final Sting. Final Sting kills you, so the target must die from it; Brush with Death blocks it for 10 minutes.",
+      "If the enemy can't take physical damage: Toad Oil, Peculiar Light, Bristle, Moon Flute, Self-destruct.",
+      "Let's Get Physical fails on non-damaging actions such as Whistle, Off-guard or White Wind, and on role actions like Swiftcast.",
+      "Beginner / Advanced Spellcasting only count spells cast inside the stage: Aetheric Mimicry can be cast before entering.",
+      "Novice targets need only a clear; Moderate adds one condition; Advanced two or three.",
+      "Dying fails the stage, and stages can't be unsynced."
+    ]
+  }
+}

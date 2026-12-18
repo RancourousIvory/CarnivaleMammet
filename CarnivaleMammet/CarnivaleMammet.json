@@ -1,0 +1,9 @@
+{
+  "Author": "RancourousIvory",
+  "Name": "Carnivale Mammet",
+  "Punchline": "This week's Masked Carnivale targets and how to clear them.",
+  "Description": "Reads this week's three Masked Carnivale weekly targets (stage, conditions, completion) and your blue magic spellbook, and shows each target's enemies with their weaknesses and vulnerabilities. Later versions add a per-stage plan and the spell set to bring.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/RancourousIvory/CarnivaleMammet",
+  "Tags": ["blue mage", "masked carnivale", "weekly", "guide"]
+}

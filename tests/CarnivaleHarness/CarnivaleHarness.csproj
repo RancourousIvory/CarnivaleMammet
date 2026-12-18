@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Builds Carnivale Mammet's tables from the installed game and checks the weekly-reset maths. Not part of the plugin. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <DefineConstants>$(DefineConstants);CARNIVALE_HARNESS</DefineConstants>
+    <DalamudLibPath>$(AppData)\XIVLauncher\addon\Hooks\dev\</DalamudLibPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\CarnivaleMammet\CarnivaleData.cs" />
+    <Compile Include="..\..\CarnivaleMammet\Weekly.cs" />
+    <Compile Include="..\..\CarnivaleMammet\Playbook.cs" />
+    <Compile Include="..\..\CarnivaleMammet\Solver.cs" />
+    <Compile Include="..\..\CarnivaleMammet\Guides.cs" />
+    <Reference Include="Lumina"><HintPath>$(DalamudLibPath)Lumina.dll</HintPath></Reference>
+    <Reference Include="Lumina.Excel"><HintPath>$(DalamudLibPath)Lumina.Excel.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,138 @@
+{
+  "_about": "Guide suggestions for Carnivale Mammet (phase 4), paraphrased. weekly = how Blue Academy (Liam Galt) cleared each weekly target of the 20-week rotation, from the video descriptions' Required/Helpful spells and, where the auto-captions could be fetched, the narration. substitutes = 'if you can't use X, use Y'. stages = per-stage tips from Blue Academy's written stage guides (patch 7.5). Spell names must match the game (checked by tests/CarnivaleHarness).",
+  "sources": {
+    "blueAcademy": "https://blue-academy.pages.dev/masked-carnivale",
+    "blueAcademyBasics": "https://blue-academy.pages.dev/masked-carnivale/basics/",
+    "blueAcademyChannel": "https://youtube.com/c/blueacademy"
+  },
+  "basics": {
+    "source": "https://blue-academy.pages.dev/masked-carnivale/basics/",
+    "lines": [
+      "Base bar: Aetheric Mimicry (Healer), a heal (Pom Cure, or Exuviation where a stage needs its cleanse), a magic filler (Electrogenesis), a physical filler (Abyssal Transfixion, Goblin Punch or Sharpened Knife) and Flying Sardine to interrupt.",
+      "Worth carrying: Breath of Magic, Nightbloom, Feather Rain, and the Vibe Check combo (the Ram's Voice + Ultravibration).",
+      "A floating element icon over an enemy means it takes double damage from that element.",
+      "Dying fails the stage, unless every enemy is already dead (a killing Final Sting is fine)."
+    ],
+    "spells": ["Aetheric Mimicry", "Pom Cure", "Exuviation", "Electrogenesis", "Abyssal Transfixion", "Goblin Punch", "Sharpened Knife", "Flying Sardine", "Breath of Magic", "Nightbloom", "Feather Rain", "the Ram's Voice", "Ultravibration"]
+  },
+  "substitutes": [
+    { "for": "the Ram's Voice", "use": ["Level 5 Petrify"], "note": "Level 5 Petrify also sets up Ultravibration and is unaspected, so it keeps element masteries other than Ice (Blue Academy, stage 4 Mastery of Lightning and stage 8 Mastery of Water).", "source": "https://www.youtube.com/watch?v=d-TB3eVKU8U" },
+    { "for": "Water Cannon", "use": ["Flying Sardine", "Sonic Boom"], "note": "Any ranged hit sets off a Lava Slime; Blue Academy used Flying Sardine and Sonic Boom for stage 7 with Mastery of Wind.", "source": "https://www.youtube.com/watch?v=v_YqcicDbTI" },
+    { "for": "Ice Spikes", "use": ["Schiltron"], "note": "Schiltron reflects damage the same way (they don't stack).", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/12/" },
+    { "for": "1000 Needles", "use": ["Doom"], "note": "Death effects kill the turtles too.", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/05/" },
+    { "for": "Exuviation", "use": ["Pom Cure"], "note": "As a heal only; stages that need the cleanse (Electrocution, Throttle, Heavy) still need Exuviation.", "source": "https://blue-academy.pages.dev/masked-carnivale/basics/" },
+    { "for": "Ink Jet", "use": [], "note": "Without Ink Jet on stage 19, stand at the arena edge looking between two Hot Hips (tight).", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/19/" },
+    { "for": "Sticky Tongue", "use": ["Hydro Pull"], "note": "Hydro Pull pulls several at once (stages 11 and 27).", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/27/" },
+    { "for": "Self-destruct", "use": ["Final Sting"], "note": "Either finisher works when the enemy isn't reflecting that damage type.", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/25/" },
+    { "for": "Flame Thrower", "use": ["Bomb Toss", "Mustard Bomb", "Eruption"], "note": "Any fire spell covers the fire flans.", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/09/" }
+  ],
+  "weekly": [
+    { "stage": 11, "conditions": [], "spells": ["Hydro Pull"], "needs": [], "notes": ["Stand in the middle and spam Hydro Pull."], "source": "https://www.youtube.com/watch?v=33yRuCwmYyM" },
+    { "stage": 13, "conditions": ["Mastery of Fire"], "spells": ["Level 5 Petrify", "Ultravibration"], "needs": ["Fire"], "notes": ["Petrify and Ultravibration are unaspected, so they don't break Mastery of Fire; bring at least one fire spell and cast it."], "source": "https://www.youtube.com/watch?v=33yRuCwmYyM" },
+    { "stage": 2, "conditions": ["Elemental Mastery", "10 Ways to Die"], "spells": [], "needs": ["Fire", "Ice", "Wind", "Earth", "Lightning", "Water"], "notes": ["One spell of each element covers both the puddings and Elemental Mastery, well under ten spells."], "source": "https://www.youtube.com/watch?v=33yRuCwmYyM" },
+
+    { "stage": 15, "conditions": [], "spells": ["Flying Sardine", "Phantom Flurry"], "needs": [], "notes": ["Moon Flute opener; interrupt High Voltage with Flying Sardine if he gets to it.", "Save Phantom Flurry for the Arena Serpents; get behind him for Ballast."], "source": "https://www.youtube.com/watch?v=d-TB3eVKU8U" },
+    { "stage": 4, "conditions": ["Mastery of Lightning"], "spells": ["Level 5 Petrify", "Ultravibration", "Electrogenesis"], "needs": ["Lightning"], "notes": ["Vibe Check, but with Level 5 Petrify instead of the Ram's Voice (which is ice).", "Act 2: walk up to Kreios, Level 5 Petrify until he's petrified (can take a couple of casts), then Ultravibration.", "Unaspected damage (Nightbloom, Being Mortal) doesn't break the mastery."], "source": "https://www.youtube.com/watch?v=d-TB3eVKU8U" },
+    { "stage": 10, "conditions": ["Ain't Got Time to Bleed", "10 Ways to Die", "Mastery of Fire"], "spells": ["Mustard Bomb", "Flying Sardine", "Bristle", "Breath of Magic", "Nightbloom"], "needs": ["Fire"], "notes": ["Bristle + Breath of Magic, Nightbloom, then Mustard Bomb; interrupt King's Will with Flying Sardine if he casts it. No heals."], "source": "https://www.youtube.com/watch?v=d-TB3eVKU8U" },
+
+    { "stage": 6, "conditions": [], "spells": ["Hydro Pull", "the Ram's Voice", "Ultravibration"], "needs": [], "notes": ["Aggro a Mandragora and let it blind you; then pull everything together with Hydro Pull and Vibe Check what can be Vibe Checked."], "source": "https://www.youtube.com/watch?v=CvBcpmDUdl8" },
+    { "stage": 11, "conditions": ["Advanced Spellcasting"], "spells": ["Hydro Pull", "Feather Rain", "Phantom Flurry"], "needs": [], "notes": ["Hydro Pull is rank 4: spam it, weaving Feather Rain.", "Act 2: run to the centre and Hydro Pull; Phantom Flurry melts them if you have it."], "source": "https://www.youtube.com/watch?v=CvBcpmDUdl8" },
+    { "stage": 14, "conditions": ["Too Fast, Too Furious", "Can't Touch This", "A Walk in the Park"], "spells": ["Loom"], "needs": [], "notes": ["Act 1: kill the two jams, then hide behind a wall until they blow up.", "Act 2: blow each jam up and Loom away out of line of sight; Loom a little further to be safe."], "source": "https://www.youtube.com/watch?v=CvBcpmDUdl8" },
+
+    { "stage": 13, "conditions": [], "spells": ["the Ram's Voice", "Ultravibration", "Moon Flute"], "needs": [], "notes": ["Act 1: Vibe Check. Act 2: Moon Flute her down."], "source": "https://www.youtube.com/watch?v=THZeKW0QHsE" },
+    { "stage": 17, "conditions": ["Enfeeble Me Tender"], "spells": ["Bad Breath", "the Ram's Voice", "Ultravibration"], "needs": ["Physical", "Lightning"], "notes": ["Bad Breath handles most of the enfeeblements.", "Act 1: magic on one claw, physical on the other (each reflects the other type).", "Act 2: walk up to Kreios, Bad Breath, then Vibe Check."], "source": "https://www.youtube.com/watch?v=THZeKW0QHsE" },
+    { "stage": 9, "conditions": ["Elemental Mastery", "Modus Interruptus"], "spells": ["Flying Sardine"], "needs": ["Fire", "Ice", "Wind", "Earth", "Lightning", "Water"], "notes": ["One spell per element; interrupt Golden Tongue with Flying Sardine.", "Faster: cast all six elements first, then Moon Flute."], "source": "https://www.youtube.com/watch?v=THZeKW0QHsE" },
+
+    { "stage": 10, "conditions": [], "spells": ["Flying Sardine"], "needs": [], "notes": ["Moon Flute opener usually kills him before King's Will; if not, interrupt it with Flying Sardine."], "source": "https://www.youtube.com/watch?v=UJMhtj1i2iQ" },
+    { "stage": 19, "conditions": ["Slow and Steady"], "spells": ["Bristle", "Breath of Magic", "Nightbloom"], "needs": ["Physical"], "notes": ["Bristle + Breath of Magic before the reflect goes up, then physical only.", "If you can't burst act 2, bring Ink Jet (blind yourself for the Hot Hips) and a heal."], "source": "https://www.youtube.com/watch?v=UJMhtj1i2iQ" },
+    { "stage": 11, "conditions": ["Too Fast, Too Furious", "A Walk in the Park", "Mastery of Lightning"], "spells": ["Electrogenesis", "Sticky Tongue", "Phantom Flurry"], "needs": ["Lightning"], "notes": ["Sticky Tongue a bomb onto the other to stack them, then Phantom Flurry (unaspected) kills them together.", "Otherwise tab-target round hitting each with Electrogenesis."], "source": "https://www.youtube.com/watch?v=UJMhtj1i2iQ" },
+
+    { "stage": 12, "conditions": [], "spells": ["Ice Spikes"], "needs": ["Stun", "Water"], "notes": [], "source": "https://www.youtube.com/watch?v=zr8Z0eR6PPQ" },
+    { "stage": 2, "conditions": ["Too Fast, Too Furious"], "spells": [], "needs": [], "notes": ["Two different element spells, or one unaspected AoE, is enough for speed."], "source": "https://www.youtube.com/watch?v=zr8Z0eR6PPQ" },
+    { "stage": 15, "conditions": ["Modus Interruptus", "A Walk in the Park", "Four-faced"], "spells": ["Flying Sardine"], "needs": [], "notes": ["Bring four face spells; Flying Sardine interrupts and is a face spell itself."], "source": "https://www.youtube.com/watch?v=zr8Z0eR6PPQ" },
+
+    { "stage": 9, "conditions": [], "spells": ["Flying Sardine"], "needs": [], "notes": ["Burst it; Flying Sardine for Golden Tongue if you can't."], "source": "https://www.youtube.com/watch?v=Kc3DqKoBxTw" },
+    { "stage": 6, "conditions": ["Too Fast, Too Furious"], "spells": ["Hydro Pull", "the Ram's Voice", "Ultravibration"], "needs": [], "notes": ["Get blinded by a Mandragora, Hydro Pull everything together and Vibe Check."], "source": "https://www.youtube.com/watch?v=Kc3DqKoBxTw" },
+    { "stage": 18, "conditions": ["Let's Get Physical", "A Walk in the Park"], "spells": [], "needs": ["Physical"], "notes": ["A physical filler only; let the kegs and manticores do the work."], "source": "https://www.youtube.com/watch?v=Kc3DqKoBxTw" },
+
+    { "stage": 12, "conditions": ["Too Fast, Too Furious", "10 Ways to Die"], "spells": ["Ice Spikes"], "needs": ["Stun", "Water"], "notes": [], "source": "https://www.youtube.com/watch?v=1H328ETTicc" },
+    { "stage": 10, "conditions": ["4 Ways to Die"], "spells": ["Sonic Boom", "Breath of Magic", "Nightbloom", "Flying Sardine"], "needs": [], "notes": ["Exactly these four: no Moon Flute burst. Flying Sardine on King's Will; after that he stops casting it."], "source": "https://www.youtube.com/watch?v=C7gVC7eYhZE" },
+    { "stage": 19, "conditions": ["Too Fast, Too Furious", "10 Ways to Die"], "spells": ["Sharpened Knife", "Bristle", "Breath of Magic", "Feather Rain", "Nightbloom"], "needs": [], "notes": ["Open with Bristle + Breath of Magic (and Feather Rain) before the reflect, then Sharpened Knife until she dies; Nightbloom in act 2.", "Ink Jet or looking between two Hot Hips handles the gaze."], "source": "https://www.youtube.com/watch?v=C7gVC7eYhZE" },
+    { "stage": 12, "conditions": [], "spells": ["Ice Spikes", "Hydro Pull", "Tatami-gaeshi"], "needs": ["Stun"], "notes": ["Ice Spikes and let the roselets kill themselves.", "Act 2: Bristle, Breath of Magic, Nightbloom, then spam Hydro Pull; stun Inflammable Fumes and re-apply Ice Spikes before the roselets come."], "source": "https://www.youtube.com/watch?v=C7gVC7eYhZE" },
+
+    { "stage": 14, "conditions": [], "spells": ["Loom"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=ROi0xaYlOeQ" },
+    { "stage": 16, "conditions": ["10 Ways to Die"], "spells": [], "needs": [], "notes": ["An AoE spell helps."], "source": "https://www.youtube.com/watch?v=ROi0xaYlOeQ" },
+    { "stage": 9, "conditions": ["Slow and Steady", "Enfeeble Me Tenderer"], "spells": ["Bad Breath", "Flying Sardine"], "needs": [], "notes": ["Bad Breath covers most enfeeblements; Flying Sardine if you can't kill it quickly."], "source": "https://www.youtube.com/watch?v=ROi0xaYlOeQ" },
+
+    { "stage": 8, "conditions": [], "spells": ["the Ram's Voice", "Ultravibration"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=viLAtQa1WPk" },
+    { "stage": 18, "conditions": ["Slow and Steady"], "spells": ["the Ram's Voice", "Ultravibration"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=viLAtQa1WPk" },
+    { "stage": 13, "conditions": ["Advanced Spellcasting", "Slow and Steady"], "spells": [], "needs": [], "notes": ["No special spells listed: rank 4-5 damage only."], "source": "https://www.youtube.com/watch?v=viLAtQa1WPk" },
+
+    { "stage": 11, "conditions": ["Beginner Spellcasting"], "spells": ["Alpine Draft"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=1H328ETTicc" },
+
+    { "stage": 8, "conditions": [], "spells": ["the Ram's Voice", "Ultravibration"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=8Q2Iw0R-Dcc" },
+    { "stage": 13, "conditions": ["Too Fast, Too Furious"], "spells": ["the Ram's Voice", "Ultravibration"], "needs": [], "notes": ["Flying Sardine too if you can't burst act 2."], "source": "https://www.youtube.com/watch?v=8Q2Iw0R-Dcc" },
+    { "stage": 3, "conditions": ["Slow and Steady", "Enfeeble Me Tender"], "spells": ["Bad Breath", "Flying Sardine"], "needs": ["Water"], "notes": [], "source": "https://www.youtube.com/watch?v=8Q2Iw0R-Dcc" },
+
+    { "stage": 15, "conditions": ["Mastery of Earth"], "spells": ["Flying Sardine"], "needs": ["Earth"], "notes": [], "source": "https://www.youtube.com/watch?v=v_YqcicDbTI" },
+    { "stage": 7, "conditions": ["Too Fast, Too Furious", "Can't Touch This", "Mastery of Wind"], "spells": ["Flying Sardine", "Sonic Boom"], "needs": ["Wind"], "notes": ["Water Cannon would break Mastery of Wind: set slimes off with Flying Sardine or Sonic Boom instead."], "source": "https://www.youtube.com/watch?v=v_YqcicDbTI" },
+
+    { "stage": 8, "conditions": ["Beginner Spellcasting"], "spells": ["Alpine Draft", "the Ram's Voice", "Ultravibration"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=JyLPrTl-nqs" },
+    { "stage": 4, "conditions": ["Enfeeble Me Tenderer", "Beginner Spellcasting"], "spells": ["the Ram's Voice", "Ultravibration"], "needs": [], "notes": ["Bring a whole bunch of rank 1-2 debuff spells."], "source": "https://www.youtube.com/watch?v=JyLPrTl-nqs" },
+
+    { "stage": 7, "conditions": [], "spells": ["Sticky Tongue"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=DRKCDlxey50" },
+    { "stage": 3, "conditions": ["Mastery of Water"], "spells": ["Flying Sardine"], "needs": ["Water"], "notes": [], "source": "https://www.youtube.com/watch?v=DRKCDlxey50" },
+    { "stage": 18, "conditions": ["Too Fast, Too Furious", "Advanced Spellcasting"], "spells": [], "needs": [], "notes": ["No special spells listed."], "source": "https://www.youtube.com/watch?v=DRKCDlxey50" },
+
+    { "stage": 9, "conditions": ["Enfeeble Me Tender"], "spells": ["Bad Breath"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=v8MEKO2YJRk" },
+    { "stage": 3, "conditions": ["Ain't Got Time to Bleed", "A Walk in the Park", "4 Ways to Die"], "spells": ["Flying Sardine"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=v8MEKO2YJRk" },
+
+    { "stage": 14, "conditions": ["Ain't Got Time to Bleed"], "spells": ["Loom"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=Lmjv8I7ZpP0" },
+    { "stage": 8, "conditions": ["Too Fast, Too Furious", "4 Ways to Die", "Mastery of Water"], "spells": ["Level 5 Petrify", "Ultravibration"], "needs": ["Water"], "notes": ["Vibe Check with Level 5 Petrify (the Ram's Voice is ice)."], "source": "https://www.youtube.com/watch?v=Lmjv8I7ZpP0" },
+
+    { "stage": 12, "conditions": ["Slow and Steady"], "spells": ["Ice Spikes"], "needs": ["Stun"], "notes": [], "source": "https://www.youtube.com/watch?v=ol0MQZVd7D4" },
+    { "stage": 17, "conditions": ["10 Ways to Die", "Four-faced"], "spells": ["the Ram's Voice", "Ultravibration"], "needs": ["Physical", "Magic"], "notes": ["Plus four face spells."], "source": "https://www.youtube.com/watch?v=ol0MQZVd7D4" },
+
+    { "stage": 15, "conditions": [], "spells": ["Flying Sardine"], "needs": [], "notes": [], "source": "https://www.youtube.com/watch?v=xLgZBiGR12o" },
+    { "stage": 7, "conditions": ["Advanced Spellcasting"], "spells": ["Sticky Tongue"], "needs": [], "notes": ["Sticky Tongue is rank 4 and sets slimes off itself."], "source": "https://www.youtube.com/watch?v=xLgZBiGR12o" },
+    { "stage": 6, "conditions": ["Ain't Got Time to Bleed", "A Walk in the Park", "Let's Get Physical"], "spells": [], "needs": ["Physical"], "notes": ["A physical filler only; letting the Mandragora blind you still works."], "source": "https://www.youtube.com/watch?v=xLgZBiGR12o" },
+
+    { "stage": 6, "conditions": [], "spells": ["the Ram's Voice", "Ultravibration", "Hydro Pull"], "needs": [], "notes": ["Act 2: pull them all in and Vibe Check."], "source": "https://www.youtube.com/watch?v=Gow7nL6nzmE" },
+    { "stage": 9, "conditions": ["10 Ways to Die"], "spells": ["Flying Sardine", "Bristle", "Breath of Magic", "Nightbloom", "Sonic Boom", "Matra Magic"], "needs": [], "notes": ["Bristle, Breath of Magic, Nightbloom, Sonic Boom, Matra Magic; Flying Sardine on Golden Tongue."], "source": "https://www.youtube.com/watch?v=Gow7nL6nzmE" },
+    { "stage": 16, "conditions": ["Enfeeble Me Tender", "A Walk in the Park", "Four-faced"], "spells": ["Bad Breath", "Breath of Magic", "Flying Sardine", "Aqua Breath", "Loom"], "needs": [], "notes": ["Bad Breath, Breath of Magic, Flying Sardine and Aqua Breath are the four face spells; keep Flying Sardine on the bar."], "source": "https://www.youtube.com/watch?v=Gow7nL6nzmE" }
+  ],
+  "stages": [
+    { "stage": 1, "tips": ["Everything here can be Vibe Checked."] },
+    { "stage": 2, "tips": ["Fillers per element: Water Cannon, Sonic Boom, Plaincracker, Electrogenesis, Bomb Toss, Northerlies.", "Everything can be Vibe Checked; Golden Tongue can be interrupted."] },
+    { "stage": 3, "tips": ["Interrupt or step out of Earthen Heart; a missed Obliterate won't one-shot you."] },
+    { "stage": 4, "tips": ["Electrogenesis for the bats, Bomb Toss for the wolf; stay healed, they hit hard.", "Everything can be Vibe Checked; Kreios's beetles can be ignored."] },
+    { "stage": 5, "tips": ["1000 Needles always does 1,000; Doom or any death effect also works.", "Everything can be Vibe Checked; mind the range."] },
+    { "stage": 6, "tips": ["Electrogenesis is both the AoE and the lightning filler.", "Vibe Check works on Mandragoras and eyes, not Catoblepas. The Ahriman's Stone can't be avoided: stay healed."] },
+    { "stage": 7, "tips": ["Three slimes kill a node; a slime between the two nodes hits both."] },
+    { "stage": 8, "tips": ["Be in combat with the Progenitrix before the chain reaction or she heals.", "Only your own Deep Freeze or Petrify lets Ultravibration kill her."] },
+    { "stage": 9, "tips": ["One filler per element, e.g. Water Cannon, Sonic Boom, Plaincracker, Electrogenesis, Bomb Toss, Northerlies."] },
+    { "stage": 10, "tips": ["Achievement (The Harder They Fall): keep him above 35% until he has cast King's Will three times, then interrupt Black Nebula."] },
+    { "stage": 11, "tips": ["If Fulmination finishes, you die; every hit restarts it."] },
+    { "stage": 12, "tips": ["Ice Spikes doesn't stack with Schiltron or Veil of the Whorl; either Ice Spikes or Schiltron works."] },
+    { "stage": 13, "tips": ["Act 1 can be Vibe Checked.", "Interrupt Beguiling Mist; kill the Succubus add fast or Carmilla eats it and you die."] },
+    { "stage": 14, "tips": ["Attacking a jam in act 2 makes you heavy: Loom through the centre square out of its line of sight."] },
+    { "stage": 15, "tips": ["Sleep the Shabti while its damage buff is up, then kill it before it enrages.", "With enough damage (Moon Flute opener) you can skip the Shabti."] },
+    { "stage": 16, "tips": ["The Cyclops are vulnerable to Heavy: Reflux slows them more.", "1111-tonze Swing: Loom or Sprint to the safe side, or stand still and Diamondback. Don't get knocked into the electric edge."] },
+    { "stage": 17, "tips": ["Everything here can be Vibe Checked, Kreios included.", "Interrupt or dodge Magitek Ray (it leaves fire)."] },
+    { "stage": 18, "tips": ["Everything can be Vibe Checked.", "Leftover kegs must be blown up to move on."] },
+    { "stage": 19, "tips": ["Interrupt or dodge Offal Breath; she hits hard."] },
+    { "stage": 20, "tips": ["Diamondback as soon as Snort starts casting.", "Act 3 cheese: a fully buffed Final Sting kills Typhon outright. If it fails, Mighty Guard was almost certainly still on."] },
+    { "stage": 21, "tips": ["The imps can be Vibe Checked; interrupt their Void Blizzard."] },
+    { "stage": 22, "tips": ["Flying Sardine can't stop Burst: pull the gas bomb onto him with Sticky Tongue."] },
+    { "stage": 23, "tips": ["There are no meteors to hide behind for Ecliptic Meteor: Diamondback."] },
+    { "stage": 24, "tips": ["Interrupt Silence every time; Diamondback or Exuviation for Condensed Libra.", "Act 3: for Gale Cut, get close and aim Head Down's knockback at a spot without Vacuum Waves. Kill the Magi each time."] },
+    { "stage": 25, "tips": ["A fully buffed Final Sting does about 60% of his HP (not while Ice Spikes is up).", "Meteor may take two Looms to escape."] },
+    { "stage": 26, "tips": ["Stand close to Papa Humbaba for Dad Joke so you aren't knocked into the electric ring."] },
+    { "stage": 27, "tips": ["Hydro Pull strategy is much easier: pull several bombs onto Typhon, then kill the explosive. Stand nearer the explosive than Typhon so it takes full damage."] },
+    { "stage": 28, "tips": ["Saintly Beam for the undead adds, but Durinn isn't vulnerable to it: bring a fire filler (Bomb Toss) for him."] },
+    { "stage": 29, "tips": ["Watery Grasp: Bristle, a lightning spell, Shock Strike kills one hand; kite the other with Reflux."] },
+    { "stage": 30, "tips": ["Fillers: Northerlies (ice), Sonic Boom (wind), Bomb Toss (fire) for the clones.", "Magitek Explosive: the safe spot is back right as you face him; ride Rubber Bullet there."] },
+    { "stage": 31, "tips": ["Never attack during Mimic, even for zero damage; a channelled Apokalypsis is safe.", "Third Meteor: stand on a cardinal and Diamondback. Cold Fog is a big damage gain."] },
+    { "stage": 32, "tips": ["Fireballs are weak to wind (Sonic Boom). Gold Fever makes him immune to magic: use physicals.", "Goldor Rush: Mighty Guard + Diamondback next to him is the safest option."] }
+  ]
+}
