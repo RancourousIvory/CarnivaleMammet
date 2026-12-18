@@ -40,6 +40,8 @@ public sealed class MainWindow : ThemedWindow
             ImGui.TextColored(Widget.Grey, "Log in to a character to see the Masked Carnivale.");
             return;
         }
+        if (!Plugin.EnglishClient)
+            ImGui.TextColored(Widget.Amber, "Only English game clients are supported for now: the plans and spell sets won't work on this one.");
         if (!ImGui.BeginTabBar("tabs"))
             return;
         Tab("This week", DrawWeek);
@@ -233,10 +235,10 @@ public sealed class MainWindow : ThemedWindow
     {
         var st = plugin.State;
         var r = st.Raw;
-        ImGui.TextWrapped("Raw reads, to confirm in game what phase 1 assumes. Compare with the Carnivale briefing window.");
+        ImGui.TextWrapped("Raw reads, for troubleshooting. Compare with the Carnivale briefing window.");
         ImGui.Separator();
         ImGui.TextUnformatted($"Reads: {plugin.ReadCount}, last: {plugin.LastReadReason}");
-        ImGui.TextUnformatted($"Weekly agent reads: {st.WeeklyReads}, of which empty (no stage ids): {st.WeeklyEmptyReads}");
+        ImGui.TextUnformatted($"Weekly agent reads: {st.WeeklyReads}, of which empty (no stage ids): {st.WeeklyEmptyReads}, left over from an earlier week: {st.WeeklyLeftoverReads}");
         ImGui.TextUnformatted($"Territory {st.Territory} (arena = {CarnivaleData.ArenaTerritory}), job {st.ClassJobId}");
         ImGui.Separator();
         ImGui.TextColored(Widget.Blue, "AgentAozContentBriefing");

@@ -77,6 +77,7 @@ using (var f = File.OpenRead(jsonPath))
             var lo = Solver.Solve(data, pb, stage, new[] { cid }, _ => true);
             runs++;
             Check(lo.Slots.Count <= Solver.SetSize, $"stage {stage.Id} cond {cid}: set over 24");
+            if (cid is 3 or 4 && lo.Checks.Single().Met) Check(lo.Slots.Count(x => x.Reason != SlotReason.Useful) <= (cid == 4 ? 4 : 10), $"stage {stage.Id} cond {cid}: more spells than the cap");
             Check(lo.Slots.Select(x => x.Spell.AozRow).Distinct().Count() == lo.Slots.Count, $"stage {stage.Id} cond {cid}: duplicate slot");
             if (cid == 0) Check(lo.Viable, $"stage {stage.Id} with no conditions and every spell should be viable: {string.Join(" | ", lo.Conflicts)}");
             if (!lo.Viable) bad.Add(data.Conditions[(uint)cid].Name);
@@ -84,6 +85,18 @@ using (var f = File.OpenRead(jsonPath))
         Console.WriteLine($"  {stage.Id,2} not viable with: {(bad.Count == 0 ? "-" : string.Join(", ", bad))}");
     }
     Console.WriteLine($"  {runs} solves");
+
+    // Pairs of conditions: the spell caps must count what the other condition added, and ticks must match the final set.
+    foreach (var stage in data.Stages)
+        foreach (var a in visible)
+            foreach (var b in visible.Where(b => b > a))
+            {
+                var lo = Solver.Solve(data, pb, stage, new[] { a, b }, _ => true);
+                Check(lo.Slots.Count <= Solver.SetSize, $"stage {stage.Id} conds {a},{b}: set over 24");
+                Check(lo.Checks.Select(c => (int)c.Condition.Id).SequenceEqual(new[] { a, b }), $"stage {stage.Id} conds {a},{b}: checks out of order");
+                foreach (var c in lo.Checks.Where(c => c.Met && c.Condition.Id is 3 or 4))
+                    if (c.Met) Check(lo.Slots.Count(x => x.Reason != SlotReason.Useful) <= (c.Condition.Id == 4 ? 4 : 10), $"stage {stage.Id} conds {a},{b}: more spells than the cap");
+            }
 
     void Show(uint stageId, int[] conds, Func<Spell, bool> learned, string who)
     {
@@ -150,6 +163,26 @@ foreach (var (now, start) in cases)
     var got = Weekly.WeekStart(DateTime.SpecifyKind(DateTime.Parse(now), DateTimeKind.Utc));
     Console.WriteLine($"  {now} -> {got:yyyy-MM-dd HH:mm} {got.DayOfWeek}");
     Check(got == DateTime.Parse(start), $"WeekStart({now})");
+}
+
+Console.WriteLine("\nLeftover targets after the reset:");
+{
+    var week = new DateTime(2026, 12, 1, 8, 0, 0, DateTimeKind.Utc);
+    WeeklyTargets Targets(DateTime start, params uint[] stages) => new()
+        { WeekStartUtc = start, Targets = stages.Select((s, i) => new WeeklyTarget { Tier = (Tier)i, StageId = s, Requirements = new[] { i, 0, 0 } }).ToList() };
+    var read = Targets(week, 1, 2, 3);
+    Check(Weekly.IsLeftover(read, new[] { null, Targets(week.AddDays(-7), 1, 2, 3) }), "last week's targets are a leftover");
+    Check(Weekly.IsLeftover(read, new[] { Targets(week.AddDays(-14), 1, 2, 3) }), "targets from two weeks ago are a leftover");
+    Check(!Weekly.IsLeftover(read, new[] { Targets(week, 1, 2, 3) }), "this week's own targets are not a leftover");
+    Check(!Weekly.IsLeftover(read, new[] { Targets(week.AddDays(-7), 1, 2, 4) }), "different targets are not a leftover");
+    Check(!Weekly.IsLeftover(read, new[] { Targets(week.AddDays(-140), 1, 2, 3) }), "the same targets a full rotation ago are not a leftover");
+
+    var t = new WeeklyTarget { ClearedUtc = week };
+    Check(t.ClearedUnconfirmed && !t.ClearDidNotCount, "a clear starts unconfirmed");
+    t.CheckedUtc = week.AddMinutes(5);
+    Check(!t.ClearedUnconfirmed && t.ClearDidNotCount, "a briefing after the clear that says not done means it didn't count");
+    t.ClearedUtc = week.AddMinutes(10);
+    Check(t.ClearedUnconfirmed && !t.ClearDidNotCount, "a newer clear is unconfirmed again");
 }
 
 Console.WriteLine(fails == 0 ? "\nAll checks passed." : $"\n{fails} check(s) failed.");

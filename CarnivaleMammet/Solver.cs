@@ -124,7 +124,8 @@ public static class Solver
             return null;
         }
 
-        bool Usable(Spell s) => learned(s) && Forbidden(s) == null;
+        var frozen = false; // set once the plan is cut to size: checks may then only look, not add
+        bool Usable(Spell s) => !frozen && learned(s) && Forbidden(s) == null;
 
         void Add(Spell s, SlotReason reason, string why)
         {
@@ -132,7 +133,7 @@ public static class Solver
                 lo.Slots.Add(new Slot(s, reason, why));
         }
 
-        void Want(Spell s, string forWhat)
+        void Want(Spell s)
         {
             if (!learned(s) && !lo.Missing.Contains(s))
                 lo.Missing.Add(s);
@@ -184,7 +185,7 @@ public static class Solver
                 {
                     if (TrySubstitute(s, "not learned", SlotReason.GuideRun))
                         continue;
-                    Want(s, "guide run");
+                    Want(s);
                     // If it was there for one of the run's needs (e.g. Sonic Boom as the wind spell), another spell can do that job.
                     var job = run.Needs.FirstOrDefault(n => Playbook.Fills(s, n));
                     if (job != null)
@@ -218,7 +219,7 @@ public static class Solver
                         lo.GuideNotes.Add($"Leaving out {s.Name} (breaks {why}): the guide's run doesn't need it.");
                     else
                     {
-                        Want(s, "core");
+                        Want(s);
                         lo.GuideNotes.Add($"The stage plan uses {s.Name} (learn at {s.Source}); the guide's run manages without it.");
                     }
                     continue;
@@ -240,7 +241,7 @@ public static class Solver
                 {
                     if (TrySubstitute(s, "not learned", SlotReason.Core))
                         continue;
-                    Want(s, "core");
+                    Want(s);
                     lo.Conflicts.Add($"The guide's plan uses {s.Name}, which you haven't learned (learn at {s.Source}).");
                     continue;
                 }
@@ -271,7 +272,7 @@ public static class Solver
                 {
                     var learnable = data.Spells.Where(c => Playbook.Fills(c, need) && Forbidden(c) == null).OrderByDescending(c => c.Rank).FirstOrDefault();
                     if (learnable != null)
-                        Want(learnable, need);
+                        Want(learnable);
                     lo.Conflicts.Add($"The stage needs {NeedText(need)} and you have none{(learnable != null ? $" (e.g. {learnable.Name}, learn at {learnable.Source})" : "")}.");
                 }
             }
@@ -284,8 +285,14 @@ public static class Solver
         var vulnerable = stage.Acts.SelectMany(a => a.Enemies).SelectMany(e => e.Vulnerable).ToHashSet();
         var enemyDataComplete = stage.Acts.All(a => !a.IsBoss);
 
-        foreach (var c in conds)
-            lo.Checks.Add(Check(c));
+        // The spell-count conditions go last, so they count what the other conditions added; shown in the original order.
+        void RunChecks()
+        {
+            lo.Checks.Clear();
+            lo.PlayNotes.Clear();
+            lo.Checks.AddRange(conds.OrderBy(c => c.Id is FourWays or TenWays).Select(Check).ToList().OrderBy(k => conds.IndexOf(k.Condition)));
+        }
+        RunChecks();
 
         ConditionCheck Check(Condition c)
         {
@@ -386,6 +393,7 @@ public static class Solver
                     foreach (var name in new[] { "Pom Cure", "Exuviation", "White Wind" })
                     {
                         var s = playbook.Spell(name);
+                        if (s != null && lo.Contains(s)) continue;
                         if (s != null && Usable(s)) Add(s, SlotReason.Condition, c.Name);
                         else missing.Add(name);
                     }
@@ -443,13 +451,22 @@ public static class Solver
                 if (Usable(s))
                     Add(s, SlotReason.Useful, "suggested by the guide");
                 else if (!learned(s) && Forbidden(s) == null)
-                    Want(s, "useful");
+                    Want(s);
             }
 
         if (lo.Slots.Count > SetSize)
         {
-            lo.Conflicts.Add($"The plan wants {lo.Slots.Count} spells; only {SetSize} fit. The last ones are cut.");
-            lo.Slots.RemoveRange(SetSize, lo.Slots.Count - SetSize);
+            // Optional spells make room first. If that isn't enough the plan is cut, and the conditions are checked again.
+            for (var i = lo.Slots.Count - 1; i >= 0 && lo.Slots.Count > SetSize; i--)
+                if (lo.Slots[i].Reason == SlotReason.Useful)
+                    lo.Slots.RemoveAt(i);
+            if (lo.Slots.Count > SetSize)
+            {
+                lo.Conflicts.Add($"The plan wants {lo.Slots.Count} spells; only {SetSize} fit. The last ones are cut.");
+                lo.Slots.RemoveRange(SetSize, lo.Slots.Count - SetSize);
+                frozen = true;
+                RunChecks();
+            }
         }
         return lo;
     }

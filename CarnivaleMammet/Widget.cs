@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Conditions;
+using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using RancourousIvory.Theme;
 
@@ -23,6 +24,9 @@ public sealed class Widget : ThemedWindow
         ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.AlwaysAutoResize |
         ImGuiWindowFlags.NoFocusOnAppearing | ImGuiWindowFlags.NoNav | ImGuiWindowFlags.NoCollapse |
         ImGuiWindowFlags.NoDocking;
+
+    /// <summary>The widget sizes itself to its text, so long lines wrap here.</summary>
+    private const float WrapWidth = 420;
 
     private readonly Plugin plugin;
     private readonly MainWindow mainWindow;
@@ -86,12 +90,16 @@ public sealed class Widget : ThemedWindow
             return;
         }
 
+        var wrapAt = WrapWidth * ImGuiHelpers.GlobalScale;
         foreach (var t in weekly.Targets)
         {
             if (plugin.Config.WidgetHideDone && t.Done)
                 continue;
             var stage = plugin.Data.StageById.GetValueOrDefault(t.StageId);
-            ImGui.TextColored(t.Done ? Green : t.ClearedUnconfirmed ? Amber : MammetTheme.Text, $"{(t.Done ? "✓" : t.ClearedUnconfirmed ? "◐" : "○")} {t.Tier,-8}");
+            ImGui.TextColored(t.Done ? Green : t.ClearDidNotCount ? Red : t.ClearedUnconfirmed ? Amber : MammetTheme.Text,
+                $"{(t.Done ? "✓" : t.ClearDidNotCount ? "✗" : t.ClearedUnconfirmed ? "◐" : "○")} {t.Tier}");
+            if (t.ClearDidNotCount && ImGui.IsItemHovered())
+                ImGui.SetTooltip("You cleared this stage, but the briefing says it didn't count: a condition was missed.");
             if (t.ClearedUnconfirmed && ImGui.IsItemHovered())
                 ImGui.SetTooltip("You cleared this stage this week. The game only counts it if every condition was met:\nopen the Masked Carnivale briefing to confirm.");
             ImGui.SameLine();
@@ -105,10 +113,12 @@ public sealed class Widget : ThemedWindow
             {
                 var must = lo.Slots.Where(x => x.Reason != SlotReason.Useful).Select(x => x.Spell.Name).ToList();
                 if (must.Count > 0)
-                    TargetView.SpellRow(plugin, "Bring", must, true, wrap: false);
+                    TargetView.SpellRow(plugin, "Bring", must, true, wrapAt);
                 if (lo.Conflicts.Count > 0)
                 {
+                    ImGui.PushTextWrapPos(wrapAt);
                     ImGui.TextColored(Red, $"✗ {lo.Conflicts[0]}");
+                    ImGui.PopTextWrapPos();
                     if (lo.Conflicts.Count > 1 && ImGui.IsItemHovered())
                         ImGui.SetTooltip(string.Join("\n", lo.Conflicts));
                 }

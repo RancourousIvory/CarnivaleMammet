@@ -1,6 +1,7 @@
 <Project Sdk="Dalamud.NET.Sdk/15.0.0">
   <PropertyGroup>
     <Version>0.1.0.0</Version>
+    <Authors>RancourousIvory</Authors>
     <Description>Masked Carnivale weekly targets: this week's stages, their conditions, the enemies, and which blue magic to bring.</Description>
     <Nullable>enable</Nullable>
   </PropertyGroup>

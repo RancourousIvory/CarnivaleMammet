@@ -1,5 +1,5 @@
 {
-  "_about": "Guide suggestions for Carnivale Mammet (phase 4), paraphrased. weekly = how Blue Academy (Liam Galt) cleared each weekly target of the 20-week rotation, from the video descriptions' Required/Helpful spells and, where the auto-captions could be fetched, the narration. substitutes = 'if you can't use X, use Y'. stages = per-stage tips from Blue Academy's written stage guides (patch 7.5). Spell names must match the game (checked by tests/CarnivaleHarness).",
+  "_about": "Guide suggestions for Carnivale Mammet (phase 4), paraphrased. weekly = how Blue Academy cleared each weekly target of the 20-week rotation, from the video descriptions' Required/Helpful spells and, where the auto-captions could be fetched, the narration. substitutes = 'if you can't use X, use Y'. stages = per-stage tips from Blue Academy's written stage guides (patch 7.5). Spell names must match the game (checked by tests/CarnivaleHarness).",
   "sources": {
     "blueAcademy": "https://blue-academy.pages.dev/masked-carnivale",
     "blueAcademyBasics": "https://blue-academy.pages.dev/masked-carnivale/basics/",
@@ -21,7 +21,6 @@
     { "for": "Ice Spikes", "use": ["Schiltron"], "note": "Schiltron reflects damage the same way (they don't stack).", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/12/" },
     { "for": "1000 Needles", "use": ["Doom"], "note": "Death effects kill the turtles too.", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/05/" },
     { "for": "Exuviation", "use": ["Pom Cure"], "note": "As a heal only; stages that need the cleanse (Electrocution, Throttle, Heavy) still need Exuviation.", "source": "https://blue-academy.pages.dev/masked-carnivale/basics/" },
-    { "for": "Ink Jet", "use": [], "note": "Without Ink Jet on stage 19, stand at the arena edge looking between two Hot Hips (tight).", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/19/" },
     { "for": "Sticky Tongue", "use": ["Hydro Pull"], "note": "Hydro Pull pulls several at once (stages 11 and 27).", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/27/" },
     { "for": "Self-destruct", "use": ["Final Sting"], "note": "Either finisher works when the enemy isn't reflecting that damage type.", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/25/" },
     { "for": "Flame Thrower", "use": ["Bomb Toss", "Mustard Bomb", "Eruption"], "note": "Any fire spell covers the fire flans.", "source": "https://blue-academy.pages.dev/masked-carnivale/stages/09/" }

@@ -8,8 +8,6 @@ namespace CarnivaleMammet;
 [Serializable]
 public class CharacterMemory
 {
-    public string Name { get; set; } = "";
-
     /// <summary>The last good read of the weekly targets; used until the next reset when the game hasn't loaded them.</summary>
     public WeeklyTargets? Weekly { get; set; }
 }

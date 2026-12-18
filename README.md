@@ -5,7 +5,7 @@
 
 A Dalamud plugin (API 15) for the Masked Carnivale. It reads this week's three weekly targets (Novice, Moderate, Advanced), the conditions each one asks for and whether it's done, and shows each stage's enemies with their weaknesses and vulnerabilities, next to your blue magic spellbook.
 
-Phases 1-4 of [DESIGN.md](DESIGN.md) are done: the reads, the screens, a written playbook for all 32 stages (Console Games Wiki), a solver that builds a 24-spell set from your learned spells around each weekly target's conditions, and guide suggestions from Blue Academy (its weekly-target videos for every target in the 20-week rotation, its stage guides, and substitution rules).
+Phases 1-4 of [DESIGN.md](DESIGN.md) are done: the reads, the screens, a written playbook for all 32 stages (Console Games Wiki), a solver that builds a 24-spell set from your learned spells around each weekly target's conditions, and guide suggestions from Blue Academy (its weekly-target videos, 50 different stage and condition sets from the 20-week rotation, its stage guides, and substitution rules).
 
 Everything is read-only. It reads the game's own state and never sends anything to the server or changes your spell set.
 
@@ -13,6 +13,7 @@ Everything is read-only. It reads the game's own state and never sends anything 
 
 - `/carnivale`: open the window.
 - `/carnivale widget`: show or hide the widget.
+- `/carnivale config`: open the settings.
 
 ## What it shows
 
@@ -40,7 +41,7 @@ Reads happen on events: login, zone change, job change, unlocks, a duty ending, 
 1. The weekly stage ids are in the agent at login, before opening the briefing.
 2. The requirement bytes are AOZScore rows (the conditions match the briefing).
 3. Enemy resistance codes: 20 = weak, 21 = resists.
-4. Completion: the game refreshes its weekly flags only when the Masked Carnivale briefing opens, not when you finish a stage. So a clear shows as ◐ "cleared, open the briefing to confirm" (read from the stage result screen) until you next open the briefing, then ✓ if every condition was met.
+4. Completion: the game refreshes its weekly flags only when the Masked Carnivale briefing opens, not when you finish a stage. So a clear shows as ◐ "cleared, open the briefing to confirm" (read from the stage result screen) until you next open the briefing, then ✓ if every condition was met, or ✗ if it didn't count.
 5. A weekly target only counts when the clear meets all its conditions; a plain clear doesn't.
 
 ## Guide data
@@ -72,7 +73,7 @@ Custom repositories aren't reviewed by the Dalamud team. Only add repositories y
 
 ## Building from source
 
-1. Build: `dotnet build -c Release` in `CarnivaleMammet/` (needs the .NET 10 SDK and XIVLauncher installed).
+1. From the root of your clone: `dotnet build CarnivaleMammet/CarnivaleMammet.csproj -c Release` (needs the .NET 10 SDK and XIVLauncher installed).
 2. In game: `/xlsettings` → **Experimental** → **Dev Plugin Locations** → add
    the full path to `CarnivaleMammet\bin\Release\CarnivaleMammet.dll` in your clone → Save.
 3. `/xlplugins` → **Dev Tools** → **Installed Dev Plugins** → enable **Carnivale Mammet**.

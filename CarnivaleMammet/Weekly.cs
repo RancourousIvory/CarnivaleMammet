@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization;
 
 namespace CarnivaleMammet;
 
@@ -29,7 +30,15 @@ public class WeeklyTarget
     /// </summary>
     public DateTime? ClearedUtc { get; set; }
 
-    public bool ClearedUnconfirmed => !Done && ClearedUtc != null;
+    /// <summary>When a briefing opened after <see cref="ClearedUtc"/> still said "not done": that clear missed a condition.</summary>
+    public DateTime? CheckedUtc { get; set; }
+
+    [IgnoreDataMember]
+    public bool ClearedUnconfirmed => !Done && ClearedUtc != null && !ClearDidNotCount;
+
+    [IgnoreDataMember]
+    public bool ClearDidNotCount => !Done && ClearedUtc != null && CheckedUtc > ClearedUtc;
+
     public int Gil { get; set; }
     public int Seals { get; set; }
     public int Tomes { get; set; }
@@ -44,8 +53,13 @@ public class WeeklyTargets
     public DateTime ReadUtc { get; set; }
     public List<WeeklyTarget> Targets { get; set; } = new();
 
+    [IgnoreDataMember]
     public int DoneCount => Targets.Count(t => t.Done);
     public bool IsCurrent(DateTime nowUtc) => WeekStartUtc == Weekly.WeekStart(nowUtc);
+
+    /// <summary>The same stages with the same conditions (which week, and what's done, don't matter).</summary>
+    public bool SameTargets(WeeklyTargets other) => Targets.Count == other.Targets.Count &&
+        Targets.Zip(other.Targets).All(p => p.First.StageId == p.Second.StageId && p.First.Requirements.SequenceEqual(p.Second.Requirements));
 }
 
 public static class Weekly
@@ -63,6 +77,16 @@ public static class Weekly
             start = start.AddDays(-7);
         return DateTime.SpecifyKind(start, DateTimeKind.Utc);
     }
+
+    /// <summary>The targets repeat after this many weeks.</summary>
+    public const int RotationWeeks = 20;
+
+    /// <summary>
+    /// The game keeps last week's targets in memory after the reset until it loads new ones. A read that matches targets
+    /// remembered from an earlier week of the same rotation is therefore a leftover, not this week's.
+    /// </summary>
+    public static bool IsLeftover(WeeklyTargets read, IEnumerable<WeeklyTargets?> remembered) => remembered.Any(m =>
+        m != null && m.WeekStartUtc < read.WeekStartUtc && m.WeekStartUtc > read.WeekStartUtc.AddDays(-7 * RotationWeeks) && m.SameTargets(read));
 
     public static DateTime NextReset(DateTime nowUtc) => WeekStart(nowUtc).AddDays(7);
 

@@ -27,6 +27,8 @@ public static class TargetView
         ImGui.SameLine();
         if (t.Done)
             ImGui.TextColored(Widget.Green, "✓ done this week");
+        else if (t.ClearDidNotCount)
+            ImGui.TextColored(Widget.Red, $"✗ cleared {t.ClearedUtc!.Value.ToLocalTime():ddd t}, but it didn't count: a condition was missed");
         else if (t.ClearedUnconfirmed)
             ImGui.TextColored(Widget.Amber, $"◐ cleared {t.ClearedUtc!.Value.ToLocalTime():ddd t}: open the Carnivale briefing to confirm it counted");
         else
@@ -195,34 +197,34 @@ public static class TargetView
         }
     }
 
-    public static void SpellRow(Plugin plugin, string label, IEnumerable<string> names, bool strong, bool wrap = true)
+    public static void SpellRow(Plugin plugin, string label, IEnumerable<string> names, bool strong, float wrapAt = 0)
     {
+        var list = names.ToList();
         ImGui.TextColored(Widget.Blue, label);
-        var first = true;
-        foreach (var n in names)
+        for (var i = 0; i < list.Count; i++)
         {
+            var n = list[i];
             var spell = plugin.Playbook.Spell(n);
             var have = spell != null && plugin.State.Learned.Contains(spell.AozRow);
-            var text = (spell?.Name ?? n) + (first ? "" : ",");
-            if (wrap)
-                SameLineIfFits(text, first);
-            else
-                ImGui.SameLine();
+            var text = (spell?.Name ?? n) + (i == list.Count - 1 ? "" : ",");
+            SameLineIfFits(text, i == 0, wrapAt);
             var col = have ? (strong ? Widget.Green : MammetTheme.Soft) : Widget.Red;
             ImGui.TextColored(col, text);
             if (spell != null && ImGui.IsItemHovered())
                 ImGui.SetTooltip($"#{spell.Number} {spell.Name} · rank {spell.Rank} · {spell.Type} {(spell.Type == "Physical" ? spell.DamageType : spell.Aspect)}\n" +
                                  (have ? "Learned" : $"Not learned. Learn at: {spell.Source}"));
-            first = false;
         }
     }
 
-    /// <summary>Keeps a run of items on one line, wrapping when the next one doesn't fit.</summary>
-    private static void SameLineIfFits(string text, bool afterLabel)
+    /// <summary>
+    /// Keeps a run of items on one line, wrapping when the next one doesn't fit. Auto-sized windows have no edge of their
+    /// own to wrap at, so they pass one.
+    /// </summary>
+    private static void SameLineIfFits(string text, bool afterLabel, float wrapAt = 0)
     {
         var w = ImGui.CalcTextSize(text).X;
         var x = ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X + ImGui.GetStyle().ItemSpacing.X;
-        if (afterLabel || x + w < ImGui.GetWindowContentRegionMax().X)
+        if (afterLabel || x + w < (wrapAt > 0 ? wrapAt : ImGui.GetWindowContentRegionMax().X))
             ImGui.SameLine();
     }
 

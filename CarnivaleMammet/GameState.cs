@@ -73,6 +73,26 @@ public sealed unsafe class GameState
     public int WeeklyReads { get; private set; }
     public int WeeklyEmptyReads { get; private set; }
 
+    /// <summary>Reads thrown away because the game still held an earlier week's targets.</summary>
+    public int WeeklyLeftoverReads { get; private set; }
+
+    /// <summary>When this character last opened the briefing this session: that's when the game refreshes its weekly data.</summary>
+    private DateTime? briefingUtc;
+
+    /// <summary>How long after the briefing opens its "not done" is trusted over what we remember.</summary>
+    public static readonly TimeSpan BriefingSettle = TimeSpan.FromSeconds(3);
+
+    public void BriefingOpened(DateTime nowUtc) => briefingUtc = nowUtc;
+
+    /// <summary>Logged out: nothing read so far belongs to whoever logs in next.</summary>
+    public void Reset()
+    {
+        Valid = false;
+        ContentId = 0;
+        LiveWeekly = null;
+        briefingUtc = null;
+    }
+
     /// <summary>The last stage result screen read, for the Checks tab.</summary>
     public string LastResult { get; private set; } = "none yet";
 
@@ -101,12 +121,11 @@ public sealed unsafe class GameState
         {
             ContentId = ps->ContentId;
             LiveWeekly = null;
+            briefingUtc = null;
             parts = ReadParts.All; // another character: nothing read so far is theirs
         }
         Valid = true;
         var mem = Memory;
-        if (mem.Name == "" && Plugin.PlayerState.IsLoaded)
-            mem.Name = Plugin.PlayerState.CharacterName;
         Territory = Plugin.ClientState.TerritoryType;
         ClassJobId = Plugin.PlayerState.ClassJob.RowId;
 
@@ -179,6 +198,15 @@ public sealed unsafe class GameState
             });
         }
 
+        // After the reset the agent keeps last week's targets until the game loads new ones; don't take those for this week's.
+        // An open briefing settles it either way.
+        var briefingSettled = briefingUtc >= weekly.WeekStartUtc && nowUtc - briefingUtc >= BriefingSettle;
+        if (!briefingSettled && CarnivaleMammet.Weekly.IsLeftover(weekly, config.Characters.Values.Select(c => c.Weekly)))
+        {
+            WeeklyLeftoverReads++;
+            return;
+        }
+
         // Keep rewards remembered from an earlier read when this one has none.
         var old = mem.Weekly;
         if (old != null && old.WeekStartUtc == weekly.WeekStartUtc)
@@ -187,9 +215,14 @@ public sealed unsafe class GameState
                 var t = weekly.Targets[i];
                 if (t.Gil == 0 && t.Seals == 0 && old.Targets[i].StageId == t.StageId)
                     (t.Gil, t.Seals, t.Tomes) = (old.Targets[i].Gil, old.Targets[i].Seals, old.Targets[i].Tomes);
-                t.Done |= old.Targets[i].Done && old.Targets[i].StageId == t.StageId; // done never goes back within a week
-                if (old.Targets[i].StageId == t.StageId)
-                    t.ClearedUtc ??= old.Targets[i].ClearedUtc;
+                if (old.Targets[i].StageId != t.StageId)
+                    continue;
+                // Done doesn't go back within a week, unless an open briefing says otherwise (it's the game's own answer).
+                t.Done |= old.Targets[i].Done && !briefingSettled;
+                t.ClearedUtc = old.Targets[i].ClearedUtc;
+                t.CheckedUtc = old.Targets[i].CheckedUtc;
+                if (briefingSettled && !t.Done && briefingUtc > t.ClearedUtc && !t.ClearDidNotCount)
+                    t.CheckedUtc = briefingUtc;
             }
 
         LiveWeekly = weekly;
@@ -202,8 +235,8 @@ public sealed unsafe class GameState
 
     private static bool Same(WeeklyTargets a, WeeklyTargets b) =>
         a.WeekStartUtc == b.WeekStartUtc && a.Targets.Count == b.Targets.Count &&
-        a.Targets.Zip(b.Targets).All(p => p.First.StageId == p.Second.StageId && p.First.Done == p.Second.Done && p.First.ClearedUtc == p.Second.ClearedUtc &&
-            p.First.Gil == p.Second.Gil && p.First.Requirements.SequenceEqual(p.Second.Requirements) && p.First.Title == p.Second.Title);
+        a.Targets.Zip(b.Targets).All(p => p.First.StageId == p.Second.StageId && p.First.Done == p.Second.Done && p.First.ClearedUtc == p.Second.ClearedUtc && p.First.CheckedUtc == p.Second.CheckedUtc &&
+            p.First.Gil == p.Second.Gil && p.First.Seals == p.Second.Seals && p.First.Tomes == p.Second.Tomes && p.First.Requirements.SequenceEqual(p.Second.Requirements) && p.First.Title == p.Second.Title);
 
     /// <summary>
     /// Reads the stage result screen (AgentAozContentResult) and, if the stage is one of this week's targets, marks it

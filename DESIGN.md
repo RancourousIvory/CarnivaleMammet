@@ -193,7 +193,7 @@ game's blue mage active-set slots. Not in v1, because it writes game state.
    target videos (one per week; the 20-week rotation = 50 distinct stage +
    condition runs, from video descriptions plus 6 auto-caption transcripts;
    YouTube blocked the rest without a JS runtime), Blue Academy's 32 written
-   stage guides and basics page (patch 7.5), and 9 substitution rules. When a
+   stage guides and basics page (patch 7.5), and 8 substitution rules. When a
    run matches the target exactly, its spells lead the set and the stage plan's
    core becomes extras; otherwise substitutions are tried before reporting a
    conflict.

@@ -2,7 +2,7 @@
   "Author": "RancourousIvory",
   "Name": "Carnivale Mammet",
   "Punchline": "This week's Masked Carnivale targets and how to clear them.",
-  "Description": "Reads this week's three Masked Carnivale weekly targets (stage, conditions, completion) and your blue magic spellbook, and shows each target's enemies with their weaknesses and vulnerabilities. Later versions add a per-stage plan and the spell set to bring.",
+  "Description": "Reads this week's three Masked Carnivale weekly targets (stage, conditions, completion) and your blue magic spellbook, and shows each target's enemies with their weaknesses and vulnerabilities. For every stage it has an act-by-act plan and builds a 24-spell set from the spells you've learned, checked against the target's conditions. Read-only: it never changes your spell set. English game clients only for now.",
   "ApplicableVersion": "any",
   "RepoUrl": "https://github.com/RancourousIvory/CarnivaleMammet",
   "Tags": ["blue mage", "masked carnivale", "weekly", "guide"]

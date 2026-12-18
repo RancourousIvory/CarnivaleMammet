@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Dalamud.Game;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using Dalamud.Game.ClientState.Conditions;
@@ -44,6 +45,9 @@ public sealed class Plugin : IDalamudPlugin
 
     private const string Command = "/carnivale";
 
+    /// <summary>The plans and conditions are matched by their English names.</summary>
+    public static bool EnglishClient => DataManager.Language == ClientLanguage.English;
+
     public Configuration Config { get; }
     public CarnivaleData Data { get; }
     public Playbook Playbook { get; }
@@ -57,6 +61,7 @@ public sealed class Plugin : IDalamudPlugin
     private ReadParts pending = ReadParts.All;
     private DateTime pendingSince = DateTime.MinValue;
     private DateTime lastFull = DateTime.MinValue;
+    private DateTime lastDtr = DateTime.MinValue;
     private bool readFailed;
 
     /// <summary>For the Checks tab: how many reads happened and why the last one ran.</summary>
@@ -70,13 +75,14 @@ public sealed class Plugin : IDalamudPlugin
         using (var json = typeof(Plugin).Assembly.GetManifestResourceStream("CarnivaleMammet.stages.json")
                           ?? throw new InvalidOperationException("stages.json is missing from the plugin"))
             Playbook = new Playbook(json, Data);
-        foreach (var p in Playbook.Problems)
-            Log.Warning($"Playbook: {p}");
         using (var json = typeof(Plugin).Assembly.GetManifestResourceStream("CarnivaleMammet.guides.json")
                           ?? throw new InvalidOperationException("guides.json is missing from the plugin"))
             Guides = new Guides(json, Data, Playbook);
-        foreach (var p in Guides.Problems)
-            Log.Warning($"Guides: {p}");
+        if (!EnglishClient)
+            Log.Warning($"Only English game clients are supported for now; this one is {DataManager.Language}.");
+        else
+            foreach (var p in Playbook.Problems.Concat(Guides.Problems))
+                Log.Warning($"Plan data: {p}");
         State = new GameState(Data, Config);
         Log.Information($"Carnivale Mammet: {Data.Stages.Count} stages, {Data.Conditions.Count} conditions, {Data.Spells.Count} spells");
 
@@ -87,7 +93,7 @@ public sealed class Plugin : IDalamudPlugin
 
         CommandManager.AddHandler(Command, new CommandInfo(OnCommand)
         {
-            HelpMessage = "Open Carnivale Mammet. '/carnivale widget' shows or hides the widget.",
+            HelpMessage = "Open Carnivale Mammet. '/carnivale widget' shows or hides the widget, '/carnivale config' opens the settings.",
         });
 
         dtrEntry = DtrBar.Get("Carnivale Mammet");
@@ -98,6 +104,7 @@ public sealed class Plugin : IDalamudPlugin
         PluginInterface.UiBuilder.OpenConfigUi += mainWindow.OpenSettings;
         Framework.Update += OnUpdate;
         ClientState.Login += OnLogin;
+        ClientState.Logout += OnLogout;
         ClientState.TerritoryChanged += OnTerritoryChanged;
         ClientState.ClassJobChanged += OnClassJobChanged;
         UnlockState.Unlock += OnUnlock;
@@ -122,6 +129,7 @@ public sealed class Plugin : IDalamudPlugin
         ClientState.ClassJobChanged -= OnClassJobChanged;
         ClientState.TerritoryChanged -= OnTerritoryChanged;
         ClientState.Login -= OnLogin;
+        ClientState.Logout -= OnLogout;
         Framework.Update -= OnUpdate;
         PluginInterface.UiBuilder.Draw -= windows.Draw;
         PluginInterface.UiBuilder.OpenMainUi -= mainWindow.Toggle;
@@ -138,7 +146,7 @@ public sealed class Plugin : IDalamudPlugin
     /// <summary>The solver's set for a stage and conditions, from the spells you've learned (cached until that changes).</summary>
     public Loadout LoadoutFor(Stage stage, IEnumerable<int> conditions)
     {
-        if (loadoutsVersion != State.LearnedVersion)
+        if (loadoutsVersion != State.LearnedVersion || loadouts.Count > 200)
         {
             loadouts.Clear();
             loadoutsVersion = State.LearnedVersion;
@@ -162,10 +170,28 @@ public sealed class Plugin : IDalamudPlugin
     private string pendingReason = "startup";
 
     private void OnLogin() => Request(ReadParts.All, "login");
+    private void OnLogout(int type, int code)
+    {
+        State.Reset();
+        briefingReadAt = null;
+    }
     private void OnTerritoryChanged(uint territory) => Request(ReadParts.Weekly | ReadParts.ActiveSet, "zone change");
     private void OnClassJobChanged(uint classJobId) => Request(ReadParts.ActiveSet, "job change");
     private void OnUnlock(Lumina.Excel.RowRef rowRef) => Request(ReadParts.Spells | ReadParts.Stages, "unlock");
-    private void OnBriefingAddon(AddonEvent type, AddonArgs args) => Request(ReadParts.Weekly | ReadParts.Stages, $"{args.AddonName} {type}");
+
+    /// <summary>When to read once more after the briefing opened, by which time its completion flags can be trusted.</summary>
+    private DateTime? briefingReadAt;
+
+    private void OnBriefingAddon(AddonEvent type, AddonArgs args)
+    {
+        if (type == AddonEvent.PostSetup)
+        {
+            var now = DateTime.UtcNow;
+            State.BriefingOpened(now);
+            briefingReadAt = now + GameState.BriefingSettle;
+        }
+        Request(ReadParts.Weekly | ReadParts.Stages, $"{args.AddonName} {type}");
+    }
 
     /// <summary>A stage was cleared: note it against this week's targets now, while the result data is there.</summary>
     private void OnResultAddon(AddonEvent type, AddonArgs args)
@@ -198,6 +224,11 @@ public sealed class Plugin : IDalamudPlugin
         }
 
         var now = DateTime.UtcNow;
+        if (now >= briefingReadAt)
+        {
+            briefingReadAt = null;
+            Request(ReadParts.Weekly, "briefing settled");
+        }
         var parts = ReadParts.None;
         var reason = "";
         if (pending != ReadParts.None && now - pendingSince >= Debounce)
@@ -232,6 +263,10 @@ public sealed class Plugin : IDalamudPlugin
             }
         }
 
+        // The text only changes after a read, a settings change or as the countdown ticks: once a second is plenty.
+        if (parts == ReadParts.None && now - lastDtr < TimeSpan.FromSeconds(1))
+            return;
+        lastDtr = now;
         var weekly = State.Valid ? State.Weekly(now) : null;
         dtrEntry.Shown = Config.ShowServerInfoBar && State.Valid && (State.IsBlueMage || State.InArena || weekly != null);
         if (dtrEntry.Shown)
@@ -250,6 +285,11 @@ public sealed class Plugin : IDalamudPlugin
         {
             Config.ShowWidget = !Config.ShowWidget;
             Config.Save();
+            return;
+        }
+        if (args.Trim().ToLowerInvariant() is "config" or "settings")
+        {
+            mainWindow.OpenSettings();
             return;
         }
         mainWindow.Toggle();
