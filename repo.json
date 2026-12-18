@@ -1,0 +1,30 @@
+[
+  {
+    "Author": "RancourousIvory",
+    "Name": "Carnivale Mammet",
+    "InternalName": "CarnivaleMammet",
+    "AssemblyVersion": "0.1.0.0",
+    "Description": "Reads this week's three Masked Carnivale weekly targets (stage, conditions, completion) and your blue magic spellbook, and shows each target's enemies with their weaknesses and vulnerabilities. For every stage it has an act-by-act plan and builds a 24-spell set from the spells you've learned, checked against the target's conditions. Read-only: it never changes your spell set. English game clients only for now.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/RancourousIvory/CarnivaleMammet",
+    "Tags": [
+      "blue mage",
+      "masked carnivale",
+      "weekly",
+      "guide"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "Punchline": "This week's Masked Carnivale targets and how to clear them.",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://github.com/RancourousIvory/CarnivaleMammet/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/RancourousIvory/CarnivaleMammet/releases/download/v0.1.0.0/latest.zip",
+    "DownloadLinkTesting": "https://github.com/RancourousIvory/CarnivaleMammet/releases/download/v0.1.0.0/latest.zip",
+    "IsHide": false,
+    "IsTestingExclusive": false,
+    "LastUpdate": 1797613301
+  }
+]
