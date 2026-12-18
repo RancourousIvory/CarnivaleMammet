@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
+using RancourousIvory.Theme;
 
 namespace CarnivaleMammet;
 
@@ -145,7 +146,7 @@ public static class TargetView
             {
                 var text = x.Spell.Name + (x == slots[^1] ? "" : ",");
                 SameLineIfFits(text, first);
-                ImGui.TextColored(reason == SlotReason.Useful ? new Vector4(0.7f, 0.85f, 0.7f, 1f) : Widget.Green, text);
+                ImGui.TextColored(reason == SlotReason.Useful ? MammetTheme.Soft : Widget.Green, text);
                 if (ImGui.IsItemHovered())
                     ImGui.SetTooltip($"#{x.Spell.Number} {x.Spell.Name} · rank {x.Spell.Rank} · {x.Spell.Type} {(x.Spell.Type == "Physical" ? x.Spell.DamageType : x.Spell.Aspect)}\nWhy: {x.Why}");
                 first = false;
@@ -207,7 +208,7 @@ public static class TargetView
                 SameLineIfFits(text, first);
             else
                 ImGui.SameLine();
-            var col = have ? (strong ? Widget.Green : new Vector4(0.7f, 0.85f, 0.7f, 1f)) : Widget.Red;
+            var col = have ? (strong ? Widget.Green : MammetTheme.Soft) : Widget.Red;
             ImGui.TextColored(col, text);
             if (spell != null && ImGui.IsItemHovered())
                 ImGui.SetTooltip($"#{spell.Number} {spell.Name} · rank {spell.Rank} · {spell.Type} {(spell.Type == "Physical" ? spell.DamageType : spell.Aspect)}\n" +

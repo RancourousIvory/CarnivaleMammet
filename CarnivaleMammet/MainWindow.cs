@@ -4,11 +4,12 @@ using System.Linq;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
+using RancourousIvory.Theme;
 
 namespace CarnivaleMammet;
 
 /// <summary>/carnivale window: this week's targets, every stage, the spellbook, settings and raw checks.</summary>
-public sealed class MainWindow : Window
+public sealed class MainWindow : ThemedWindow
 {
     private readonly Plugin plugin;
     private bool openSettings;

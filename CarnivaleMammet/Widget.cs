@@ -5,18 +5,19 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Interface.Windowing;
+using RancourousIvory.Theme;
 
 namespace CarnivaleMammet;
 
 /// <summary>Small borderless widget: this week's three targets, their conditions, and what's done.</summary>
-public sealed class Widget : Window
+public sealed class Widget : ThemedWindow
 {
-    public static readonly Vector4 Green = new(0.45f, 0.85f, 0.45f, 1f);
-    public static readonly Vector4 Amber = new(1f, 0.75f, 0.3f, 1f);
-    public static readonly Vector4 Red = new(1f, 0.45f, 0.4f, 1f);
-    public static readonly Vector4 Grey = new(0.65f, 0.65f, 0.65f, 1f);
-    public static readonly Vector4 Gold = new(0.95f, 0.8f, 0.45f, 1f);
-    public static readonly Vector4 Blue = new(0.5f, 0.75f, 1f, 1f);
+    public static readonly Vector4 Green = MammetTheme.Good;
+    public static readonly Vector4 Amber = MammetTheme.Warn;
+    public static readonly Vector4 Red = MammetTheme.Bad;
+    public static readonly Vector4 Grey = MammetTheme.Muted;
+    public static readonly Vector4 Gold = MammetTheme.Accent;
+    public static readonly Vector4 Blue = MammetTheme.Info;
 
     private const ImGuiWindowFlags BaseFlags =
         ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.AlwaysAutoResize |
@@ -55,6 +56,7 @@ public sealed class Widget : Window
 
     public override void PreDraw()
     {
+        base.PreDraw();
         Flags = BaseFlags;
         if (plugin.Config.WidgetLocked)
             Flags |= ImGuiWindowFlags.NoMove;
@@ -89,7 +91,7 @@ public sealed class Widget : Window
             if (plugin.Config.WidgetHideDone && t.Done)
                 continue;
             var stage = plugin.Data.StageById.GetValueOrDefault(t.StageId);
-            ImGui.TextColored(t.Done ? Green : t.ClearedUnconfirmed ? Amber : new Vector4(1, 1, 1, 1), $"{(t.Done ? "✓" : t.ClearedUnconfirmed ? "◐" : "○")} {t.Tier,-8}");
+            ImGui.TextColored(t.Done ? Green : t.ClearedUnconfirmed ? Amber : MammetTheme.Text, $"{(t.Done ? "✓" : t.ClearedUnconfirmed ? "◐" : "○")} {t.Tier,-8}");
             if (t.ClearedUnconfirmed && ImGui.IsItemHovered())
                 ImGui.SetTooltip("You cleared this stage this week. The game only counts it if every condition was met:\nopen the Masked Carnivale briefing to confirm.");
             ImGui.SameLine();
