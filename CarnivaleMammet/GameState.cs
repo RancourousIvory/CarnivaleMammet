@@ -69,6 +69,11 @@ public sealed unsafe class GameState
     /// <summary>Goes up whenever the learned set changes, so cached loadouts know to rebuild.</summary>
     public int LearnedVersion { get; private set; }
     public uint[] ActiveSet { get; } = new uint[24];
+
+    /// <summary>
+    /// Whether ActiveSet can be compared against. On another job an all-empty set may just mean the game isn't holding one.
+    /// </summary>
+    public bool ActiveSetKnown => IsBlueMage || ActiveSet.Any(a => a != 0);
     public HashSet<uint> UnlockedStages { get; } = new();
     public int WeeklyReads { get; private set; }
     public int WeeklyEmptyReads { get; private set; }
@@ -282,6 +287,13 @@ public sealed unsafe class GameState
         Learned.Clear();
         Learned.UnionWith(now);
         LearnedVersion++;
+    }
+
+    /// <summary>Re-reads just the active set, so a spell swap shows without waiting for a full read.</summary>
+    public void RefreshActiveSet()
+    {
+        if (Valid)
+            ReadActiveSet();
     }
 
     private void ReadActiveSet()

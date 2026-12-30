@@ -36,6 +36,14 @@ public sealed class Loadout
 
     public bool Viable => Conflicts.Count == 0 && Checks.All(c => c.Met);
     public bool Contains(Spell s) => Slots.Any(x => x.Spell.AozRow == s.AozRow);
+
+    /// <summary>The spells the plan depends on (everything but the "Useful" extras), split by whether they're in the active set.</summary>
+    public (List<Spell> Add, List<Spell> Set) CompareWith(IEnumerable<uint> activeActions)
+    {
+        var active = activeActions.Where(a => a != 0).ToHashSet();
+        var must = Slots.Where(x => x.Reason != SlotReason.Useful).Select(x => x.Spell).ToList();
+        return (must.Where(s => !active.Contains(s.ActionId)).ToList(), must.Where(s => active.Contains(s.ActionId)).ToList());
+    }
 }
 
 /// <summary>

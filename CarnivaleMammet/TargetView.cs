@@ -197,7 +197,8 @@ public static class TargetView
         }
     }
 
-    public static void SpellRow(Plugin plugin, string label, IEnumerable<string> names, bool strong, float wrapAt = 0)
+    /// <summary>A labelled run of spells. inActiveSet says how they compare with the active set (null: not compared).</summary>
+    public static void SpellRow(Plugin plugin, string label, IEnumerable<string> names, bool strong, float wrapAt = 0, bool? inActiveSet = null)
     {
         var list = names.ToList();
         ImGui.TextColored(Widget.Blue, label);
@@ -208,11 +209,12 @@ public static class TargetView
             var have = spell != null && plugin.State.Learned.Contains(spell.AozRow);
             var text = (spell?.Name ?? n) + (i == list.Count - 1 ? "" : ",");
             SameLineIfFits(text, i == 0, wrapAt);
-            var col = have ? (strong ? Widget.Green : MammetTheme.Soft) : Widget.Red;
+            var col = !have ? Widget.Red : inActiveSet == false ? Widget.Amber : strong ? Widget.Green : MammetTheme.Soft;
             ImGui.TextColored(col, text);
             if (spell != null && ImGui.IsItemHovered())
                 ImGui.SetTooltip($"#{spell.Number} {spell.Name} · rank {spell.Rank} · {spell.Type} {(spell.Type == "Physical" ? spell.DamageType : spell.Aspect)}\n" +
-                                 (have ? "Learned" : $"Not learned. Learn at: {spell.Source}"));
+                                 (have ? "Learned" : $"Not learned. Learn at: {spell.Source}") +
+                                 (inActiveSet switch { true => "\nIn your active set", false => "\nNot in your active set", null => "" }));
         }
     }
 

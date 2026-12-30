@@ -267,6 +267,19 @@ public sealed class Plugin : IDalamudPlugin
         if (parts == ReadParts.None && now - lastDtr < TimeSpan.FromSeconds(1))
             return;
         lastDtr = now;
+        // The widget compares its spells with the active set, and not every way of changing the set raises an event.
+        if (Config.ShowWidget && State.IsBlueMage && !readFailed)
+        {
+            try
+            {
+                State.RefreshActiveSet();
+            }
+            catch (Exception e)
+            {
+                Log.Error(e, "Failed to read the active spell set");
+                readFailed = true;
+            }
+        }
         var weekly = State.Valid ? State.Weekly(now) : null;
         dtrEntry.Shown = Config.ShowServerInfoBar && State.Valid && (State.IsBlueMage || State.InArena || weekly != null);
         if (dtrEntry.Shown)

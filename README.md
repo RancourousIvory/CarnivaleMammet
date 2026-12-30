@@ -17,7 +17,7 @@ Everything is read-only. It reads the game's own state and never sends anything 
 
 ## What it shows
 
-- **Widget** (while on Blue Mage or in the arena): the three targets, the solver's spells to bring, the first thing that stops a target being met (red), each condition ticked ✓ / ? / ✗ against the set, done ticks, time until reset.
+- **Widget** (while on Blue Mage or in the arena): the three targets, the solver's spells to bring compared with your active set (**Add** = not in it yet, **Set** = already in it), the first thing that stops a target being met (red), each condition ticked ✓ / ? / ✗ against the set, done ticks, time until reset.
 - **This week**: each target's stage, weekly reward, ideal/standard times, each condition ticked against the suggested set (face spells listed for Four-/Eight-faced), the **suggested set** grouped by why each spell is in it (Plan / Stage / Conditions / Useful; hover for the reason), role actions, conflicts, spells to learn and where, play notes (no damage, no Sprint, time), act-by-act steps, every act's enemies (weak to, resists, vulnerable to), dangers, alternatives and the source link. General tips at the bottom.
 - **Stages**: the same view for any of the 32 stages, with a "Try conditions" picker to plan ahead.
 - **Spellbook**: all 124 spells with rank, type, aspect or damage type, what they inflict, where they're learned, and whether you have them / have them in the active set.
@@ -34,7 +34,7 @@ Everything is read-only. It reads the game's own state and never sends anything 
 | Unlocked stages | `IUnlockState.IsInstanceContentUnlocked` (InstanceContent 35000 + stage) | always |
 | Stages, acts, enemies, conditions, spells | AOZContent, AOZArrangement, AOZContentBriefingBNpc, AOZScore, AozAction(Transient), ContentFinderCondition | game data |
 
-Reads happen on events: login, zone change, job change, unlocks, a duty ending, the briefing (`AOZBriefing`), result (`AOZContentsResult`) and spellbook (`AOZNotebook`) windows, and opening the main window, plus a 60-second fallback.
+Reads happen on events: login, zone change, job change, unlocks, a duty ending, the briefing (`AOZBriefing`), result (`AOZContentsResult`) and spellbook (`AOZNotebook`) windows, and opening the main window, plus a 60-second fallback. While the widget is on and you are a Blue Mage, the active set is also re-read every second.
 
 ## Confirmed in game (2026-11-30)
 

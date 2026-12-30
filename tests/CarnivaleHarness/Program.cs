@@ -98,6 +98,22 @@ using (var f = File.OpenRead(jsonPath))
                     if (c.Met) Check(lo.Slots.Count(x => x.Reason != SlotReason.Useful) <= (c.Condition.Id == 4 ? 4 : 10), $"stage {stage.Id} conds {a},{b}: more spells than the cap");
             }
 
+    // The widget's comparison with the active set.
+    {
+        // Any set with both needed spells and extras will do.
+        var lo = data.Stages.Select(s => Solver.Solve(data, pb, s, Array.Empty<int>(), _ => true))
+            .First(l => l.Slots.Any(x => x.Reason == SlotReason.Useful) && l.Slots.Count(x => x.Reason != SlotReason.Useful) >= 2);
+        var must = lo.Slots.Where(x => x.Reason != SlotReason.Useful).Select(x => x.Spell).ToList();
+        var useful = lo.Slots.First(x => x.Reason == SlotReason.Useful).Spell;
+        var (add, set) = lo.CompareWith(new uint[24]);
+        Check(add.SequenceEqual(must) && set.Count == 0, "empty active set: every needed spell is still to add");
+        (add, set) = lo.CompareWith(new[] { 0u, must[0].ActionId, useful.ActionId });
+        Check(set.SequenceEqual(must.Take(1)) && add.SequenceEqual(must.Skip(1)), "one needed spell set: only that one counts as set");
+        (add, set) = lo.CompareWith(lo.Slots.Select(x => x.Spell.ActionId));
+        Check(add.Count == 0 && set.SequenceEqual(must), "the whole suggested set active: nothing to add");
+        Check(data.Spells.Select(s => s.ActionId).Distinct().Count() == data.Spells.Count, "every spell has its own action id");
+    }
+
     void Show(uint stageId, int[] conds, Func<Spell, bool> learned, string who)
     {
         var lo = Solver.Solve(data, pb, data.StageById[stageId], conds, learned);

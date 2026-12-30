@@ -111,9 +111,19 @@ public sealed class Widget : ThemedWindow
             ImGui.Indent();
             if (lo != null)
             {
-                var must = lo.Slots.Where(x => x.Reason != SlotReason.Useful).Select(x => x.Spell.Name).ToList();
-                if (must.Count > 0)
-                    TargetView.SpellRow(plugin, "Bring", must, true, wrapAt);
+                var (add, set) = lo.CompareWith(plugin.State.ActiveSet);
+                if (!plugin.State.ActiveSetKnown)
+                {
+                    if (add.Count > 0)
+                        TargetView.SpellRow(plugin, "Bring", add.Select(x => x.Name), true, wrapAt);
+                }
+                else
+                {
+                    if (add.Count > 0)
+                        TargetView.SpellRow(plugin, "Add", add.Select(x => x.Name), true, wrapAt, inActiveSet: false);
+                    if (set.Count > 0)
+                        TargetView.SpellRow(plugin, add.Count == 0 ? "✓ All set" : "Set", set.Select(x => x.Name), true, wrapAt, inActiveSet: true);
+                }
                 if (lo.Conflicts.Count > 0)
                 {
                     ImGui.PushTextWrapPos(wrapAt);
