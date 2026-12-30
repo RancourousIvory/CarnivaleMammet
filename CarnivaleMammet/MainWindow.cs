@@ -12,6 +12,8 @@ namespace CarnivaleMammet;
 public sealed class MainWindow : ThemedWindow
 {
     private readonly Plugin plugin;
+    private readonly IReadOnlyList<(Condition Condition, string Element, IReadOnlyList<Spell> Spells)> masteries;
+    private readonly IReadOnlyList<(string Type, IReadOnlyList<Spell> Spells)> masteryTypes;
     private bool openSettings;
     private int stagePick = 1;
     private readonly List<int> conditionPick = new();
@@ -19,6 +21,8 @@ public sealed class MainWindow : ThemedWindow
     public MainWindow(Plugin plugin) : base("Carnivale Mammet###CarnivaleMammetMain")
     {
         this.plugin = plugin;
+        masteries = Solver.ElementMasteries(plugin.Data);
+        masteryTypes = Solver.TotalMasteryTypes(plugin.Data);
         SizeConstraints = new WindowSizeConstraints { MinimumSize = new Vector2(480, 320), MaximumSize = new Vector2(1600, 1400) };
         Size = new Vector2(720, 620);
         SizeCondition = ImGuiCond.FirstUseEver;
@@ -47,6 +51,7 @@ public sealed class MainWindow : ThemedWindow
         Tab("This week", DrawWeek);
         Tab("Stages", DrawStages);
         Tab("Spellbook", DrawSpellbook);
+        Tab("Mastery", DrawMastery);
         var flags = openSettings ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
         openSettings = false;
         if (ImGui.BeginTabItem("Settings", flags))
@@ -159,8 +164,44 @@ public sealed class MainWindow : ThemedWindow
         ImGui.TextColored(Widget.Grey, $"Learned {spells.Count(s => st.Learned.Contains(s.AozRow))} of {spells.Count}. Active set: {st.ActiveSet.Count(a => a != 0)} of 24 slots.");
         if (ImGui.Checkbox("Missing only", ref plugin.Config.MissingSpellsOnly))
             plugin.Config.Save();
+        SpellTable("spells", spells.Where(s => !plugin.Config.MissingSpellsOnly || !st.Learned.Contains(s.AozRow)), ImGuiTableFlags.ScrollY);
+    }
+
+    /// <summary>Which spells count for each "Mastery of ..." condition, then the damage types Total Mastery adds.</summary>
+    private void DrawMastery()
+    {
+        var data = plugin.Data;
+        ImGui.TextWrapped("For a Mastery condition, cast at least one spell from its list and none from the other elements' lists. Spells on none of the six element lists are always fine.");
+        foreach (var id in new[] { Solver.ElementalMastery, Solver.TotalMastery })
+            if (data.Conditions.TryGetValue(id, out var c))
+            {
+                ImGui.TextColored(Widget.Blue, c.Name);
+                ImGui.SameLine();
+                ImGui.TextWrapped(c.Description);
+            }
+        ImGui.Spacing();
+        foreach (var (c, _, spells) in masteries)
+            MasterySection(c.Name, c.Description, spells);
+        var total = data.Conditions.GetValueOrDefault(Solver.TotalMastery);
+        foreach (var (type, spells) in masteryTypes)
+            MasterySection($"{type} ({total?.Name ?? "Total Mastery"})", total?.Description ?? "", spells);
+    }
+
+    private void MasterySection(string title, string description, IReadOnlyList<Spell> spells)
+    {
+        var learned = spells.Count(s => plugin.State.Learned.Contains(s.AozRow));
+        var open = ImGui.CollapsingHeader($"{title}: {learned} of {spells.Count} learned###{title}", ImGuiTreeNodeFlags.DefaultOpen);
+        if (description != "" && ImGui.IsItemHovered())
+            ImGui.SetTooltip(description);
+        if (open)
+            SpellTable("mastery", spells); // one id for every section, so their columns line up
+    }
+
+    private void SpellTable(string id, IEnumerable<Spell> spells, ImGuiTableFlags extra = ImGuiTableFlags.None)
+    {
+        var st = plugin.State;
         var active = st.ActiveSet.Where(a => a != 0).ToHashSet();
-        if (!ImGui.BeginTable("spells", 8, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp | ImGuiTableFlags.ScrollY))
+        if (!ImGui.BeginTable(id, 8, ImGuiTableFlags.RowBg | ImGuiTableFlags.BordersInnerH | ImGuiTableFlags.SizingStretchProp | extra))
             return;
         ImGui.TableSetupScrollFreeze(0, 1);
         ImGui.TableSetupColumn("#", ImGuiTableColumnFlags.WidthFixed, 30);
@@ -175,8 +216,6 @@ public sealed class MainWindow : ThemedWindow
         foreach (var s in spells)
         {
             var have = st.Learned.Contains(s.AozRow);
-            if (plugin.Config.MissingSpellsOnly && have)
-                continue;
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
             ImGui.TextUnformatted(s.Number.ToString());

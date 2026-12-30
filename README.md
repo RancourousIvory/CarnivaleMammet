@@ -21,6 +21,7 @@ Everything is read-only. It reads the game's own state and never sends anything 
 - **This week**: each target's stage, weekly reward, ideal/standard times, each condition ticked against the suggested set (face spells listed for Four-/Eight-faced), the **suggested set** grouped by why each spell is in it (Plan / Stage / Conditions / Useful; hover for the reason), role actions, conflicts, spells to learn and where, play notes (no damage, no Sprint, time), act-by-act steps, every act's enemies (weak to, resists, vulnerable to), dangers, alternatives and the source link. General tips at the bottom.
 - **Stages**: the same view for any of the 32 stages, with a "Try conditions" picker to plan ahead.
 - **Spellbook**: all 124 spells with rank, type, aspect or damage type, what they inflict, where they're learned, and whether you have them / have them in the active set.
+- **Mastery**: which spells count for each "Mastery of ..." condition (Fire, Water, Earth, Wind, Ice, Lightning), plus the blunt, piercing and slashing spells Total Mastery also asks for, with what you have learned and set.
 - **Checks**: the raw reads, for troubleshooting.
 - **Server info bar**: `Carnivale n/3`.
 

@@ -49,6 +49,29 @@ foreach (var g in data.Spells.GroupBy(s => s.DamageType)) Console.WriteLine($"  
 foreach (var g in data.Spells.GroupBy(s => s.Source.StartsWith("Open") || s.Source.StartsWith("Other") || s.Source.StartsWith("Blue") ? s.Source : "Duty")) Console.WriteLine($"  source {g.Key}: {g.Count()}");
 foreach (var s in data.Spells.Take(8)) Console.WriteLine($"  #{s.Number,3} {s.Name,-20} r{s.Rank} {s.Type,-8} {s.Aspect,-9} {s.DamageType,-9} [{string.Join(",", s.Inflicts)}] {s.Source}");
 Check(data.Spells.Count >= 124, "at least 124 spells");
+
+Console.WriteLine("\nMastery conditions:");
+var masteries = Solver.ElementMasteries(data);
+foreach (var (c, el, spells) in masteries)
+{
+    Console.WriteLine($"  {c.Name}: {string.Join(", ", spells.Select(s => s.Name))}");
+    Check(c.Name == $"Mastery of {el}", $"condition {c.Id} is Mastery of {el}");
+    Check(spells.Count > 0, $"{c.Name} has spells");
+}
+Check(masteries.Count == 6, "six Mastery of ... conditions");
+Check(data.Conditions[Solver.ElementalMastery].Name == "Elemental Mastery" && data.Conditions[Solver.TotalMastery].Name == "Total Mastery", "Elemental and Total Mastery rows");
+foreach (var (type, spells) in Solver.TotalMasteryTypes(data))
+{
+    Console.WriteLine($"  Total Mastery, {type}: {string.Join(", ", spells.Select(s => s.Name))}");
+    Check(spells.Count > 0, $"{type} has spells");
+}
+// Every aspect or damage type the game lists must be in exactly the lists it names.
+foreach (var s in data.Spells)
+{
+    var want = (s.Aspect is "" or "None" ? "" : s.Aspect).Split('/').Concat(s.DamageType.Split('/')).Where(x => x != "").Order().ToList();
+    var got = masteries.Where(m => m.Spells.Contains(s)).Select(m => m.Element).Concat(Solver.TotalMasteryTypes(data).Where(t => t.Spells.Contains(s)).Select(t => t.Type)).Order().ToList();
+    Check(want.SequenceEqual(got), $"{s.Name}: listed under [{string.Join(",", got)}], the game says [{string.Join(",", want)}]");
+}
 Check(data.Spells.All(s => s.Type is "Magic" or "Physical"), "every spell parses a Type");
 
 Console.WriteLine("\nPlaybook:");

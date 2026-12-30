@@ -83,8 +83,9 @@ public static class Solver
     public static IEnumerable<string> PossibleEnfeeblesOf(Spell s) => PossibleEnfeebles.TryGetValue(s.Name, out var p) ? p : Enumerable.Empty<string>();
 
     // AOZScore rows.
+    public const uint ElementalMastery = 15, TotalMastery = 16;
     private const uint TooFast = 1, SlowAndSteady = 2, TenWays = 3, FourWays = 4, CantTouch = 5, NoBleed = 6, Interruptus = 7,
-        WalkInPark = 8, ElementalMastery = 15, TotalMastery = 16, Enfeeble6 = 17, Enfeeble9 = 18, Physical = 19,
+        WalkInPark = 8, Enfeeble6 = 17, Enfeeble9 = 18, Physical = 19,
         AdvancedCasting = 20, BeginnerCasting = 21, FourFaced = 22, EightFaced = 29, HookedOnHealing = 30;
 
     private static readonly Dictionary<uint, string> MasteryElement = new()
@@ -96,6 +97,15 @@ public static class Solver
             if (s.Aspect.Equals(e, StringComparison.OrdinalIgnoreCase) || s.DamageType.Contains(e, StringComparison.OrdinalIgnoreCase))
                 yield return e;
     }
+
+    /// <summary>Each "Mastery of ..." condition with its element and the spells that count for it.</summary>
+    public static IReadOnlyList<(Condition Condition, string Element, IReadOnlyList<Spell> Spells)> ElementMasteries(CarnivaleData data) =>
+        MasteryElement.OrderBy(kv => kv.Key).Where(kv => data.Conditions.ContainsKey(kv.Key))
+            .Select(kv => (data.Conditions[kv.Key], kv.Value, (IReadOnlyList<Spell>)data.Spells.Where(s => ElementsOf(s).Contains(kv.Value)).ToList())).ToList();
+
+    /// <summary>The three damage types Total Mastery asks for on top of the elements, with their spells.</summary>
+    public static IReadOnlyList<(string Type, IReadOnlyList<Spell> Spells)> TotalMasteryTypes(CarnivaleData data) =>
+        PhysicalTypes.Select(t => (t, (IReadOnlyList<Spell>)data.Spells.Where(s => PhysicalTypesOf(s).Contains(t)).ToList())).ToList();
 
     public static IEnumerable<string> PhysicalTypesOf(Spell s) => PhysicalTypes.Where(t => s.DamageType.Contains(t, StringComparison.OrdinalIgnoreCase));
 
